@@ -356,6 +356,16 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 @media(max-width:560px){.wcards button{display:grid;grid-template-columns:118px 1fr;column-gap:12px;align-items:center}.wcards canvas{grid-row:span 6}}
 .pop.dice{font-size:15px;font-weight:700;color:#2a2140!important;background:#fff;border:2px solid #2a2140;border-radius:14px;padding:3px 10px;text-shadow:none!important;white-space:nowrap}
 #lockTip{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:min(440px,80vw);display:none;z-index:3;pointer-events:none;background:rgba(42,33,64,.88);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;text-align:center}
+/* chat y voz de la sala */
+#chat{position:fixed;left:calc(12px + var(--sl));top:calc(170px + var(--st));width:min(330px,62vw);z-index:3;display:none;pointer-events:none;font-size:14px}
+#chLog div{background:rgba(42,33,64,.78);color:#fff;border-radius:10px;padding:4px 10px;margin-bottom:4px;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity 1s}#chLog .old{opacity:0}
+#chForm{display:none;pointer-events:auto}#chIn{width:100%;box-sizing:border-box;font:600 16px Archivo,system-ui,sans-serif;padding:9px 12px;border-radius:12px;border:3px solid #2a2140;background:#fff;color:#2a2140}
+#chQuick{display:none;flex-wrap:wrap;gap:5px;margin-bottom:6px}.touch #chQuick{display:flex}#chQuick button{min-height:36px;font-size:13px;padding:4px 10px;background:#fff0b3;color:#2a2140;border:2px solid #2a2140}
+.touch #chat{top:calc(118px + var(--st))}@media(max-width:560px){.touch #chat{top:calc(230px + var(--st))}}
+#tbtn button[hidden]{display:none}
+#mpTag em{font-style:normal;font-size:12px;border-radius:50%;background:rgba(255,255,255,.85);padding:0 2px}#mpTag em.talk{opacity:1;box-shadow:0 0 0 2px #7ae582;background:#7ae582}#mpTag .tip{margin-top:4px;font-size:11px;opacity:.8}
+.card.mp #chList{max-height:150px;overflow:auto;background:#fff;border-radius:12px;font-size:14px;overflow-wrap:anywhere}.card.mp #chList:not(:empty){padding:8px 10px;border:2px solid #cfc6b5}.card.mp #chList b{text-shadow:0 0 1px #2a2140}
+.card.mp .priv{font-size:12.5px}.card.mp .mu{min-height:34px;font-size:12px;padding:2px 10px;background:#fff;color:var(--ink);border:2px solid #cfc6b5}.card.mp #vzBtn.live{background:#2f8f3e;color:#fff}.card.mp #vzOut:not([hidden]){flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -366,6 +376,7 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 <div id="hurt"></div><div id="scope"></div><div id="slowfx"></div><div id="pwr" class="hud"></div>
 <div id="shud" class="hud"><div class="hp"><div id="hpbar"></div></div><span id="wname" title="Cambiar de arma (1, 2, 3, 4)">Pistola</span><span id="ammo">12 / 48</span><span id="kills">Oleada 1</span><span id="score">0</span></div>
 <div id="mpTag" class="hud"></div>
+<div id="chat"><div id="chLog" aria-live="polite"></div><form id="chForm" autocomplete="off"><div id="chQuick"></div><input id="chIn" maxlength="120" enterkeyhint="send" autocomplete="off" placeholder="Escribe y pulsa Intro" aria-label="Mensaje para la sala"></form></div>
 <div id="bossbar" class="hud"><span>👑 Gran mantaruja</span><div class="bb"><b></b></div></div>
 <div id="combo"></div><div id="hitm"></div><div id="banner"><b></b><span></span></div><div id="pops"></div>
 <div id="keys" class="hud"><kbd>WASD</kbd> andar · <kbd>Shift</kbd> correr · <kbd>Espacio</kbd> saltar<br><kbd>F</kbd> vuelo · <kbd>M</kbd> mapa · <kbd>T</kbd> lugares · <kbd>L</kbd> rótulos · <kbd>V</kbd> vista · <kbd>N</kbd> sonido · <kbd>C</kbd> coche · <kbd>Esc</kbd> pausa<br><kbd>Clic izq.</kbd> avanzar · <kbd>Clic der.</kbd> retroceder · <kbd>Rueda</kbd> velocidad/altura · <kbd>Doble clic</kbd> ir allí</div>
@@ -376,7 +387,7 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 <div id="mini" class="hud" title="Abrir mapa (M)"><canvas id="minic" width="200" height="200"></canvas></div>
 <div id="touch"><i></i></div>
 <div id="act"><button id="aFire" hidden>Disparar</button><button id="aReload" hidden>Recargar</button><button id="aZoom" hidden>Mira</button><button id="aJump">Saltar</button><button id="aUp" hidden>Subir</button><button id="aDown" hidden>Bajar</button><button id="aBrake" hidden>Freno</button><button id="aBar" hidden>Barrera</button></div>
-<div id="tbtn"><button id="bRun">Correr</button><button id="bFly">Volar</button><button id="bCar">Coche</button><button id="bMap">Mapa</button><button id="bTp">Lugares</button><button id="bLab2">Rótulos</button><button id="bCam2">Vista</button><button id="bSnd2" class="bSnd" aria-pressed="true">Sonido</button><button id="bFs">Pantalla</button><button id="bPause">Pausa</button></div>
+<div id="tbtn"><button id="bRun">Correr</button><button id="bFly">Volar</button><button id="bCar">Coche</button><button id="bMap">Mapa</button><button id="bTp">Lugares</button><button id="bLab2">Rótulos</button><button id="bCam2">Vista</button><button id="bChat" hidden>Chat</button><button id="bVoz" hidden>Voz</button><button id="bSnd2" class="bSnd" aria-pressed="true">Sonido</button><button id="bFs">Pantalla</button><button id="bPause">Pausa</button></div>
 <div id="lockTip">Haz clic en el juego para capturar el ratón. Si no se captura, mueve el puntero: junto al borde sigue girando.</div>
 <div id="lost">El navegador ha liberado la memoria gráfica.<br>Recarga la página para seguir explorando.</div>
 
@@ -494,6 +505,7 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
     <h4 class="mp-only">Jugar con amigos</h4>
     <ul class="mp-only">
       <li><b>Sala:</b> en «Jugar con amigos», uno crea la sala y pasa el código de 4 letras (o el enlace); los demás lo escriben para entrar. Hasta 4 jugadores.</li>
+      <li><b>Hablar:</b> en la sala puedes entrar en la voz o escribir. Jugando, con teclado: <b>Intro</b> para escribir y <b>H</b> para la voz (con el micro cerrado, mantenla pulsada mientras hablas). En pantalla táctil: botones «Chat» y «Voz». Puedes silenciar a cualquiera desde la pantalla de la sala.</li>
       <li><b>Explorar juntos:</b> dentro de la sala os veis por el pueblo, con vuestro nombre encima y un punto de color en el mapa.</li>
       <li><b>Caza en grupo:</b> la empieza quien creó la sala; los demás entran solos al momento. Las mantarujas son las mismas para todos y salen más cuantos más seáis. Cada uno tiene su vida, su munición, sus botiquines y sus puntos.</li>
       <li><b>Si te atrapan:</b> te quedas fuera hasta la siguiente oleada y vuelves con media vida. La caza acaba cuando os atrapan a todos.</li>
@@ -597,6 +609,12 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
       <p class="code" id="mpRoom"></p>
       <div class="row"><button class="ghost" id="mpCopy" style="flex:1">Copiar enlace de invitación</button></div>
       <ul id="mpList"></ul>
+      <div class="row"><button class="go" id="vzBtn" type="button">Hablar por voz</button><button class="ghost" id="vzOut" type="button" hidden>Salir de la voz</button></div>
+      <p class="msg" id="vzTip" hidden>Micro cerrado. Jugando con teclado, mantén <b>H</b> para hablar.</p>
+      <p class="msg err" id="vzNote" hidden></p>
+      <div id="chList" aria-live="polite" aria-label="Mensajes de la sala"></div><p class="msg" id="chEmpty">Todavía no hay mensajes.</p>
+      <form class="row" id="chForm2"><input id="chIn2" maxlength="120" autocomplete="off" placeholder="Escribe a la sala" aria-label="Mensaje para la sala"><button class="go" type="submit" style="flex:0 0 auto">Enviar</button></form>
+      <p class="msg priv">No se graba ni se guarda nada. En la voz, los navegadores se conectan directamente entre sí y pueden ver la dirección IP de los demás: comparte el código solo con gente que conozcas y no des datos personales.</p>
       <p class="msg" id="mpHow"></p>
     </div>
     <p class="msg err" id="mpErr" hidden></p>
@@ -5231,6 +5249,8 @@ const mpDrop = (i, why) => {
 const mpMsg = m => {
   if (!MP.on || !m || typeof m.i !== 'string' || m.i === MP.me.i) return;
   if (m.t === 'b') return mpDrop(m.i, 'ha salido de la sala');
+  if (m.t === 'c') return CHAT.recv(m);
+  if (m.t === 'v') return void VOZ.recv(m);
   if (m.t !== 's' || ![m.x, m.y, m.z, m.a].every(Number.isFinite)) return;
   let p = MP.peers.get(m.i); const isNew = !p;
   if (isNew) {
@@ -5244,7 +5264,7 @@ const mpMsg = m => {
   const look = p.c + '|' + p.n + '|' + p.o;
   if (RACE.on && (m.rp | 0) >= RACE.sites.length && !p.rpT) p.rpT = performance.now();
   Object.assign(p, { n: cleanNick(String(m.n || '')) || 'Cazador', c: Math.abs(m.c | 0) % PCOL.length, j: +m.j || 0, tx: m.x, ty: m.y, tz: m.z, ta: m.a,
-    h: m.h | 0, ov: !!m.ov, dn: !!m.dn, p: !!m.p, hp: +m.hp || 0, mhp: +m.mhp || 100, sc: m.sc | 0, k: m.k | 0, sh: m.sh | 0, last: performance.now(), rp: m.rp | 0, hs: m.hs | 0, w: Math.max(0, Math.min(WK.length - 1, m.w | 0)), o: ropaOk(m.o) });
+    h: m.h | 0, ov: !!m.ov, dn: !!m.dn, p: !!m.p, hp: +m.hp || 0, mhp: +m.mhp || 100, sc: m.sc | 0, k: m.k | 0, sh: m.sh | 0, last: performance.now(), rp: m.rp | 0, hs: m.hs | 0, vo: /^[a-z0-9]{6}$/.test(m.vo) ? m.vo : '', vm: !!m.vm, w: Math.max(0, Math.min(WK.length - 1, m.w | 0)), o: ropaOk(m.o) });
   if (RACE.on && SHOOT.on && m.h === SHOOT.hid && Array.isArray(m.ob)) obsSync(p.i, m.ob);
   if (p.av && look !== p.c + '|' + p.n + '|' + p.o) { avDrop(p.av); p.av = null; }   // ha cambiado de color, de nombre o de ropa
   if (isNew) { mpToast(`${p.n} ha entrado en la sala`); mpRender(); }
@@ -5299,6 +5319,7 @@ const mpState = () => {
   const o = { t: 's', i: MP.me.i, n: MP.nick, c: MP.me.c, j: MP.me.j, x: r1(P.x), y: r1(driving ? ground(car.x, car.z) : player.y), z: r1(P.z), a: Math.round((driving ? car.h + Math.PI / 2 : player.yaw) * 100) / 100,
     h: SHOOT.on && SHOOT.mp ? SHOOT.hid : 0 };
   if (ROPA) o.o = ROPA;
+  VOZ.state(o);
   if (o.h) {
     Object.assign(o, { ov: SHOOT.over ? 1 : 0, dn: SHOOT.down ? 1 : 0, p: playing ? 0 : 1, hp: Math.round(SHOOT.hp), mhp: SHOOT.maxHp, sc: SHOOT.score, k: SHOOT.kills, w: Math.max(0, WK.indexOf(SHOOT.w)), sh: SHOOT.shots });
     if (RACE.on) {
@@ -5316,7 +5337,9 @@ const mpState = () => {
 };
 // cada 100 ms: enviar estado, despedir a los que ya no responden y refrescar los marcadores
 const mpTick = () => {
+  CHAT.hud();
   if (!MP.on) return;
+  VOZ.step();
   const now = performance.now();
   if (MP.status === 'ok' && now - MP.lastSend >= (SHOOT.on && SHOOT.mp ? 200 : 400)) { MP.lastSend = now; NET.send(mpState()); }
   for (const p of MP.peers.values()) if (now - p.last > 7000) mpDrop(p.i, 'se ha desconectado');
@@ -5350,6 +5373,7 @@ const mpTag = () => {
     const d = document.createElement('div'); d.className = 'r' + (hunt && r.dn && r.h ? ' dn' : '');
     const i = document.createElement('i'); i.style.background = PCOL[r.c];
     d.append(i, Object.assign(document.createElement('span'), { textContent: r.me ? 'Tú' : r.n }));
+    { const v = VOZ.icon(r); if (v) d.append(Object.assign(document.createElement('em'), { textContent: v.t, className: v.talk ? 'talk' : '' })); }
     if (hunt && RACE.on && (r.me || r.h === SHOOT.hid)) d.append(Object.assign(document.createElement('small'), { textContent: `🚩 ${r.me ? RACE.done.size : r.rp}/${RACE.sites.length}`, style: 'margin-left:auto' }));
     else if (hunt && r.h === SHOOT.hid) {
       const hb = document.createElement('span'); hb.className = 'hpb'; const b = hb.appendChild(document.createElement('b'));
@@ -5358,6 +5382,7 @@ const mpTag = () => {
     } else if (!r.me) d.append(Object.assign(document.createElement('small'), { textContent: r.h ? 'cazando' : `a ${fmt(Math.hypot(r.x - player.x, r.z - player.z))} m` }));
     f.append(d);
   }
+  if (!isTouch && playing) f.append(Object.assign(document.createElement('div'), { className: 'tip', textContent: `Intro: escribir · H: ${VOZ.S.on ? VOZ.S.mic ? 'callar' : 'mantener y hablar' : 'voz'}` }));
   if (MP.toastT > 0) f.append(Object.assign(document.createElement('div'), { textContent: MP.toast, style: 'margin-top:4px;color:#ffd23f' }));
   mpTagEl.replaceChildren(f);
 };
@@ -5377,6 +5402,7 @@ const mpRender = () => {
   for (const r of rows) {
     const li = document.createElement('li'), i = document.createElement('i'); i.style.background = PCOL[r.c];
     li.append(i, Object.assign(document.createElement('b'), { textContent: r.n + (r.me ? ' (tú)' : '') }), Object.assign(document.createElement('small'), { textContent: (r.i === hid ? 'anfitrión · ' : '') + (r.h ? 'cazando' : 'explorando') }));
+    if (!r.me) { const q = CHAT.mute.has(r.i), b = Object.assign(document.createElement('button'), { type: 'button', className: 'mu', textContent: q ? 'Oír' : 'Silenciar' }); b.setAttribute('aria-label', `${q ? 'Volver a oír' : 'Silenciar'} a ${r.n}`); b.onclick = () => { q ? CHAT.mute.delete(r.i) : CHAT.mute.add(r.i); mpRender(); }; li.append(b); }
     ul.appendChild(li);
   }
   $m('mpHow').textContent = MP.status !== 'ok' ? 'Conectando con la sala…'
@@ -5402,6 +5428,7 @@ const mpEnter = (code, create) => {
 const mpLeave = () => {
   if (!MP.on) return;
   if (SHOOT.on && SHOOT.mp) { huntEls.end.style.display = 'none'; endHunt(true); }
+  VOZ.leave(); CHAT.clear();
   if (MP.status === 'ok') NET.send({ t: 'b', i: MP.me.i });
   NET.close();
   for (const p of MP.peers.values()) if (p.av) avDrop(p.av);
@@ -5424,6 +5451,90 @@ $m('mpCopy').onclick = async () => {
   $m('mpCopy').textContent = ok ? '¡Enlace copiado!' : url;
   setTimeout(() => { $m('mpCopy').textContent = 'Copiar enlace de invitación'; }, 2500);
 };
+// ---------- Hablar en la sala: chat escrito y voz ----------
+// Los textos van por el canal de la sala. La voz va directa entre navegadores (WebRTC): por el canal solo pasan las
+// presentaciones. Nada se graba ni se guarda. Cada uno decide si entra en la voz, y puede silenciar a cualquiera.
+const CHAT = (() => {
+  const hud = $m('chat'), log = $m('chLog'), form = $m('chForm'), inp = $m('chIn'), list = $m('chList'), inp2 = $m('chIn2');
+  const mute = new Set(), rate = new Map(), QUICK = ['¡Ayuda!', '¡Venid aquí!', '¡Voy!', '¡Al castillo!', '¡A la plaza!', '¡Bien hecho!']; let lastTx = 0, typing = false;
+  const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069]/g, ' ').replace(/(https?:\/\/|www\.)\S+/gi, '[enlace]').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const line = (n, c, txt) => { const d = document.createElement('div'); d.append(Object.assign(document.createElement('b'), { textContent: n + ': ', style: `color:${c}` }), txt); return d; };
+  const show = (n, c, txt) => {
+    const a = line(n, c, txt); log.append(a); while (log.children.length > 5) log.firstChild.remove(); setTimeout(() => a.classList.add('old'), 9000); setTimeout(() => a.remove(), 10000);
+    list.append(line(n, c, txt)); while (list.children.length > 40) list.firstChild.remove(); list.scrollTop = 1e6; $m('chEmpty').hidden = true;
+  };
+  const send = raw => {
+    const x = clean(raw), now = performance.now(); if (!x || !MP.on || MP.status !== 'ok') return false;
+    if (now - lastTx < 600) return false; lastTx = now; NET.send({ t: 'c', i: MP.me.i, x }); show('Tú', PCOL[MP.me.c], x); return true;
+  };
+  const recv = m => {
+    const p = MP.peers.get(m.i), now = performance.now(), x = clean(m.x); if (!p || !x || mute.has(m.i) || now - (rate.get(m.i) || -1e9) < 300) return; rate.set(m.i, now);
+    show(p.n, PCOL[p.c], x); sfx('nota', 880); if (playing && Math.hypot(p.x - player.x, p.z - player.z) < 60) popup(new THREE.Vector3(p.x, p.y + 2.5, p.z), '', 'dice'), POPS[popI].el.textContent = x.slice(0, 40);
+  };
+  // se puede escribir sin soltar el ratón ni parar la partida
+  const open = () => { if (!MP.on || typing) return; typing = true; for (const k in keys) keys[k] = false; SHOOT.fire = false; mouse.fwd = mouse.back = 0; form.style.display = 'block'; inp.value = ''; inp.focus({ preventScroll: true }); };
+  const close = () => { if (!typing) return; typing = false; form.style.display = 'none'; inp.blur(); };
+  form.onsubmit = e => { e.preventDefault(); send(inp.value); close(); };
+  for (const ev of ['keydown', 'keyup', 'keypress']) for (const el of [inp, inp2]) el.addEventListener(ev, e => { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Escape') close(); });
+  inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) close(); }, 150));
+  $m('chForm2').onsubmit = e => { e.preventDefault(); if (send(inp2.value)) inp2.value = ''; };
+  for (const q of QUICK) { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: q }); b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => { send(q); close(); }; $m('chQuick').append(b); }
+  addEventListener('keydown', e => { if ((e.code === 'Enter' || e.code === 'NumpadEnter') && playing && MP.on && !e.repeat) { e.preventDefault(); open(); } });
+  $m('bChat').onclick = e => { e.stopPropagation(); typing ? close() : open(); };
+  return { recv, send, open, close, mute, clear() { log.textContent = list.textContent = ''; $m('chEmpty').hidden = false; mute.clear(); rate.clear(); close(); }, hud: () => { hud.style.display = MP.on && playing ? 'block' : 'none'; $m('bChat').hidden = $m('bVoz').hidden = !MP.on; } };
+})();
+const VOZ = (() => {
+  const S = { on: false, sid: '', stream: null, mic: false, held: false, an: null, lvl: 0, busy: false }, links = new Map(), fails = new Map(), buf = new Uint8Array(256);
+  const can = !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia), ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }].concat((window.ALANGE_CONFIG && window.ALANGE_CONFIG.turn) || []) };
+  const meter = st => { try { audioOn(); const a = AC.createAnalyser(); a.fftSize = 256; AC.createMediaStreamSource(st).connect(a); return a; } catch (_) { return null; } };
+  const level = a => { if (!a) return 0; a.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return m; };
+  const drop = i => { const l = links.get(i); if (!l) return; links.delete(i); l.pc.onconnectionstatechange = l.pc.ontrack = null; try { l.pc.close(); } catch (_) {} l.el.srcObject = null; l.el.remove(); };
+  const gathered = pc => pc.iceGatheringState === 'complete' ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, 2000); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+  const make = (i, sid, init, n) => {
+    drop(i); const pc = new RTCPeerConnection(ICE), el = document.createElement('audio'), l = { pc, sid, init, n, el, an: null, lvl: 0, ok: false, t0: performance.now() }; el.autoplay = true; el.setAttribute('playsinline', ''); el.muted = CHAT.mute.has(i); document.body.append(el); links.set(i, l);
+    if (S.stream) for (const t of S.stream.getAudioTracks()) pc.addTrack(t, S.stream); else if (init) pc.addTransceiver('audio', { direction: 'recvonly' });
+    pc.ontrack = e => { const st = e.streams[0] || new MediaStream([e.track]); el.srcObject = st; el.play().catch(() => {}); l.an = meter(st); };
+    pc.onconnectionstatechange = () => { const c = pc.connectionState; if (c === 'connected') { l.ok = true; fails.delete(i); paint(); } else if (c === 'failed' || c === 'closed') { l.ok = false; l.bad = true; } };
+    return l;
+  };
+  const tx = (to, k, l) => NET.send({ t: 'v', i: MP.me.i, to, k, s: S.sid, r: l.sid, n: l.n, d: l.pc.localDescription.sdp });
+  const call = async p => { const l = make(p.i, p.vo, true, Math.random() * 1e9 | 0); try { await l.pc.setLocalDescription(await l.pc.createOffer()); await gathered(l.pc); if (links.get(p.i) === l && S.on) tx(p.i, 'o', l); } catch (_) { l.bad = true; } };
+  const recv = async m => {
+    if (!S.on || !MP.on || m.to !== MP.me.i || m.r !== S.sid || !MP.peers.has(m.i) || typeof m.d !== 'string' || m.d.length > 20000) return;
+    try {
+      if (m.k === 'o' && m.i < MP.me.i) { const l = make(m.i, String(m.s), false, m.n); await l.pc.setRemoteDescription({ type: 'offer', sdp: m.d }); await l.pc.setLocalDescription(await l.pc.createAnswer()); await gathered(l.pc); if (links.get(m.i) === l) tx(m.i, 'a', l); }
+      else if (m.k === 'a') { const l = links.get(m.i); if (l && l.init && l.n === m.n && l.pc.signalingState === 'have-local-offer') await l.pc.setRemoteDescription({ type: 'answer', sdp: m.d }); }
+    } catch (_) { const l = links.get(m.i); if (l) l.bad = true; }
+  };
+  const setMic = v => { S.mic = v && !!S.stream; if (S.stream) for (const t of S.stream.getAudioTracks()) t.enabled = S.mic || S.held; paint(); };
+  const hold = v => { S.held = v && !!S.stream; setMic(S.mic); };
+  const join = async () => {
+    if (S.on || S.busy || !MP.on) return; if (!can) return note('Este navegador no permite la voz aquí. Abre el juego en su propia pestaña o usa el chat escrito.');
+    S.busy = true; paint(); let st = null, why = ''; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) { why = e && e.name === 'NotAllowedError' ? 'No has dado permiso al micrófono: podrás oír a los demás, pero no hablar.' : 'No se encuentra ningún micrófono: podrás oír a los demás, pero no hablar.'; }
+    S.busy = false; if (!MP.on) { if (st) st.getTracks().forEach(t => t.stop()); return paint(); }
+    S.stream = st; S.an = st ? meter(st) : null; S.on = true; S.sid = Math.random().toString(36).slice(2, 8).padEnd(6, '0'); fails.clear(); setMic(!!st); note(why); mpToast(st ? 'Estás en la voz: te oyen' : 'Estás en la voz: solo escuchas'); MP.lastSend = 0;
+  };
+  const leave = () => { if (!S.on) return; for (const i of [...links.keys()]) drop(i); if (S.stream) S.stream.getTracks().forEach(t => t.stop()); Object.assign(S, { on: false, sid: '', stream: null, mic: false, held: false, an: null, lvl: 0 }); note(''); MP.lastSend = 0; paint(); };
+  const note = t => { $m('vzNote').textContent = t; $m('vzNote').hidden = !t; };
+  const step = () => {   // cada 100 ms: enlaces que faltan, enlaces rotos y quién está hablando
+    if (!S.on) return; const now = performance.now(); S.lvl = S.mic || S.held ? Math.max(level(S.an), S.lvl * 0.8) : 0;
+    for (const [i, l] of links) { const p = MP.peers.get(i); if (!p || p.vo !== l.sid) { if (!p || p.vo || now - l.t0 > 3000) { drop(i); continue; } } l.lvl = Math.max(level(l.an), l.lvl * 0.8); l.el.muted = CHAT.mute.has(i);
+      if (l.bad || !l.ok && now - l.t0 > (l.init ? 10000 : 14000)) { const f = (fails.get(i) || { n: 0 }).n + 1; fails.set(i, { n: f, t: now + 2000 * f }); drop(i); if (f === 3 && p) mpToast(`Sin conexión de voz con ${p.n}: usad el chat`); } }
+    for (const p of MP.peers.values()) { const f = fails.get(p.i); if (p.vo && !links.has(p.i) && MP.me.i < p.i && !(f && (now < f.t || f.n > 4))) call(p); }
+  };
+  const icon = r => { if (r.me ? !S.on : !r.vo) return null; const l = r.me ? null : links.get(r.i), talk = r.me ? S.lvl > 9 : l && l.lvl > 9 && !CHAT.mute.has(r.i); return { t: r.me ? (S.mic || S.held ? '🎤' : '🔇') : CHAT.mute.has(r.i) ? '🔕' : l && l.ok || !S.on ? (r.vm ? '🎤' : '🔇') : '…', talk }; };
+  const paint = () => {
+    const b = $m('vzBtn'), q = $m('bVoz'); b.textContent = S.busy ? 'Pidiendo permiso…' : !S.on ? 'Hablar por voz' : !S.stream ? 'Solo escuchas' : S.mic ? 'Silenciar mi micro' : 'Abrir mi micro'; b.disabled = S.busy || S.on && !S.stream; b.classList.toggle('live', S.on && S.mic); $m('vzOut').hidden = !S.on; $m('vzTip').hidden = !S.on || !S.stream || S.mic;
+    q.textContent = !S.on ? 'Voz' : S.mic ? 'Micro ✓' : 'Micro ✕'; q.classList.toggle('on', S.on && S.mic); if (MP.on) { mpTag(); mpRender(); }
+  };
+  const press = () => !S.on ? join() : S.stream && setMic(!S.mic);
+  $m('vzBtn').onclick = press; $m('vzOut').onclick = leave; $m('bVoz').onclick = e => { e.stopPropagation(); press(); };
+  addEventListener('keydown', e => { if (e.code !== 'KeyH' || e.repeat || !MP.on || !playing) return; if (!S.on) join(); else if (S.mic) setMic(false); else hold(true); });
+  addEventListener('keyup', e => { if (e.code === 'KeyH' && S.held) hold(false); }); addEventListener('blur', () => { if (S.held) hold(false); });
+  addEventListener('pagehide', leave);
+  return { S, links, recv, join, leave, step, setMic, icon, paint, state: o => { if (S.on) { o.vo = S.sid; o.vm = S.mic || S.held ? 1 : 0; } } };
+})();
+window.alangeVoz = VOZ;
 // enlace de invitación: ?sala=CODIGO abre directamente la pantalla de la sala
 { const q = new URLSearchParams(location.search).get('sala'); if (q && NET.avail) { $m('mpCode').value = q.toUpperCase().slice(0, 4); openMp(); } }
 
