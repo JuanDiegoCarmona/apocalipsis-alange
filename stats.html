@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranking y estadísticas · Apocalipsis Alange</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--cal:#f6f1e7;--card:#fffdf8;--teja:#b6583c;--ink:#1d1a16;--mut:#665e53;--line:#e0d8c8;--me:#fbe9df;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--cal);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:28px 16px 48px}h1,h2{font-family:Fredoka,Archivo,sans-serif;line-height:1.15;font-weight:600}
+h1{font-size:clamp(28px,6vw,40px);margin:0}h2{font-size:22px;margin:40px 0 12px}a{color:#8f3f27}
+.play{display:inline-block;margin:14px 0 0;background:var(--teja);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 12px}button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.n{text-align:right}.me td{background:var(--me);font-weight:600}td.nick{overflow-wrap:anywhere}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 24px;margin:0}.nums dt{color:var(--mut);font-size:14px}.nums dd{margin:0;font:600 30px/1.2 Fredoka,Archivo,sans-serif}.nums small{display:block;font:14px/1.4 Archivo,sans-serif;color:var(--mut)}
+.chart{position:relative}svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font:12px Archivo,sans-serif}.bar{fill:var(--teja)}.hit{fill:transparent}.hit:hover+.bar{fill:#8f3f27}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:4px 10px;border-radius:8px;transform:translate(-50%,-100%);white-space:nowrap;display:none}
+summary{cursor:pointer;padding:10px 0;font-weight:600}.scroll{max-height:340px;overflow:auto}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
+.foot,.msg{color:var(--mut)}.foot{font-size:14px;margin-top:40px}
+</style></head><body><main>
+<h1>Apocalipsis Alange</h1><p style="margin:4px 0 0">Ranking y estadísticas de Mantaruja's Hunter</p>
+<a class="play" href="./">Jugar</a>
+<p class="msg" id="msg" role="status">Cargando…</p>
+<div id="all" hidden>
+ <div class="tabs" id="tabs"><button data-t="general" aria-pressed="true">Caza libre</button><button data-t="semana" aria-pressed="false">Últimos 7 días</button><button data-t="reto" aria-pressed="false">Reto de hoy</button></div>
+ <p id="mine" style="margin:0 0 10px"></p><div id="rank"></div>
+ <h2>En total</h2><dl class="nums" id="nums"></dl>
+ <h2>Últimos 30 días</h2>
+ <div class="tabs" id="met" style="margin-top:0"><button data-m="visitas" aria-pressed="true">Visitas</button><button data-m="inicios" aria-pressed="false">Partidas empezadas</button><button data-m="partidas" aria-pressed="false">Partidas registradas</button></div>
+ <div class="chart"><div id="chart"></div><div id="tip"></div></div>
+ <details><summary>Ver los datos por día</summary><div class="scroll" id="days"></div></details>
+ <h2>Cómo se juega</h2><div class="cols"><div id="dev"></div><div id="arm"></div></div>
+</div>
+<p class="foot">Cada jugador aparece una vez, con su mejor partida. Las partidas en grupo cuentan como empezadas, pero no entran en el ranking. Se guardan el apodo, los resultados, el tipo de dispositivo y un identificador aleatorio creado en el navegador; no se piden nombre real ni correo.</p>
+</main>
+<script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),F=n=>Number(n||0).toLocaleString('es-ES',{useGrouping:'always'}),C=window.ALANGE_CONFIG||{};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const table=(heads,rows)=>{const t=el('table'),h=t.createTHead().insertRow();heads.forEach(([x,c])=>{const e=el('th',x,c);e.scope='col';h.append(e)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();if(r.me)tr.className='me';r.c.forEach((x,i)=>tr.append(el('td',x,heads[i][1])))});return t};
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',o||{day:'numeric',month:'long'});
+let S,metric='visitas';
+function rank(k){const R=S[k];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));
+ $('mine').textContent=R.rank?`Vas en el puesto ${F(R.rank)} de ${F(R.players)}, con ${F(R.best)} puntos.`:'';
+ $('rank').replaceChildren(R.top.length?table([['Puesto','n'],['Apodo','nick'],['Puntos','n'],['Oleada','n']],R.top.map(t=>({me:t.me,c:[t.rank,t.nick+(t.me?' (tú)':''),F(t.score),t.wave]}))):el('p',k==='reto'?'Nadie ha jugado todavía el reto de hoy.':'Todavía no hay partidas aquí.','msg'))}
+function chart(){document.querySelectorAll('#met button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===metric));
+ const D=S.dias,W=Math.max(320,$('chart').clientWidth),H=220,L=40,B=26,T=12,raw=Math.max(...D.map(d=>d[metric]),4),p=10**Math.floor(Math.log10(raw/4)),st=Math.max(1,[1,2,5,10].find(m=>m*p>=raw/4)*p),mx=st*Math.ceil(raw/st),x=(W-L)/D.length,y=v=>T+(H-T-B)*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Barras por día, últimos 30 días">`;
+ for(let v=0;v<=mx;v+=st)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e0d8c8"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${F(v)}</text>`;
+ D.forEach((d,i)=>{const v=Number(d[metric]),X=L+i*x+1,w=Math.min(24,x-2),h=y(0)-y(v),r=Math.min(4,h,w/2);s+=`<rect class="hit" data-i="${i}" x="${L+i*x}" y="${T}" width="${x}" height="${H-T-B}"/>`;
+  s+=`<path class="bar" pointer-events="none" d="M${X} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${h-r}z"/>`;
+  if((D.length-1-i)%7===0)s+=`<text x="${i===D.length-1?W:X+w/2}" y="${H-6}" text-anchor="${i===D.length-1?'end':'middle'}">${day(d.dia,{day:'numeric',month:'short'})}</text>`});
+ $('chart').innerHTML=s+'</svg>';const tip=$('tip');tip.style.display='none';
+ $('chart').onpointermove=$('chart').onpointerdown=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.display='none';return}const d=D[i];tip.textContent=`${day(d.dia)}: ${F(d[metric])}`;tip.style.display='block';const c=L+(+i+.5)*x;tip.style.left=Math.min(W-70,Math.max(70,c))+'px';tip.style.top=Math.max(30,y(d[metric])-6)+'px'};$('chart').onpointerleave=()=>tip.style.display='none'}
+function split(id,title,o,names){const tot=Object.values(o).reduce((a,b)=>a+Number(b),0);$(id).replaceChildren(table([[title,''],['Partidas','n'],['%','n']],Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({c:[names[k]||k,F(v),Math.round(v/tot*100)]}))))}
+(async()=>{try{
+ if(!C.url||!C.key){$('msg').textContent='El ranking todavía no está configurado: falta rellenar config.js.';return}
+ let me=null;try{me=localStorage.getItem('alange-player')}catch(_){}if(!/^[0-9a-f-]{36}$/.test(me||''))me=null;
+ const r=await fetch(C.url.trim().replace(/\/(rest\/v1\/?)?$/,'')+'/rest/v1/rpc/get_stats',{method:'POST',headers:{apikey:C.key.trim(),'Content-Type':'application/json'},body:JSON.stringify({p_player:me})});
+ if(!r.ok)throw new Error(r.status);S=await r.json();$('msg').hidden=true;$('all').hidden=false;
+ const m=Math.floor(S.seg_medios/60),seg=S.seg_medios%60;
+ [['Visitas',F(S.visitas),`desde ${F(S.visitantes)} navegadores distintos`],['Partidas empezadas',F(S.inicios),'libres, diarias y en grupo'],['Partidas registradas',F(S.partidas),`de ${F(S.jugadores)} jugadores`],['Mantarujas cazadas',F(S.mantarujas),''],['Duración media',`${m} min ${seg} s`,'']].forEach(([a,b,c])=>{const d=el('div');const dd=el('dd',b);if(c)dd.append(el('small',c));d.append(el('dt',a),dd);$('nums').append(d)});
+ rank('general');chart();addEventListener('resize',chart);
+ $('tabs').onclick=e=>e.target.dataset.t&&rank(e.target.dataset.t);$('met').onclick=e=>{if(e.target.dataset.m){metric=e.target.dataset.m;chart()}};
+ $('days').append(table([['Día',''],['Visitas','n'],['Empezadas','n'],['Registradas','n']],S.dias.slice().reverse().map(d=>({c:[day(d.dia),F(d.visitas),F(d.inicios),F(d.partidas)]}))));
+ split('dev','Dispositivo',S.dispositivos,{movil:'Móvil',tablet:'Tableta',escritorio:'Ordenador',otro:'Otro'});split('arm','Arma inicial',S.armas,{pistola:'Pistola',escopeta:'Escopeta',carabina:'Carabina',otra:'Otra'});
+}catch(e){$('msg').hidden=false;$('msg').textContent='No se han podido cargar los datos. Prueba de nuevo en un rato.';console.error(e)}})();
+</script></body></html>
