@@ -366,6 +366,23 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 #mpTag em{font-style:normal;font-size:12px;border-radius:50%;background:rgba(255,255,255,.85);padding:0 2px}#mpTag em.talk{opacity:1;box-shadow:0 0 0 2px #7ae582;background:#7ae582}#mpTag .tip{margin-top:4px;font-size:11px;opacity:.8}
 .card.mp #chList{max-height:150px;overflow:auto;background:#fff;border-radius:12px;font-size:14px;overflow-wrap:anywhere}.card.mp #chList:not(:empty){padding:8px 10px;border:2px solid #cfc6b5}.card.mp #chList b{text-shadow:0 0 1px #2a2140}
 .card.mp .priv{font-size:12.5px}.card.mp .mu{min-height:34px;font-size:12px;padding:2px 10px;background:#fff;color:var(--ink);border:2px solid #cfc6b5}.card.mp #vzBtn.live{background:#2f8f3e;color:#fff}.card.mp #vzOut:not([hidden]){flex:0 0 auto}
+/* misiones, logros, álbum e imagen */
+#mis{top:calc(12px + var(--st));left:calc(12px + var(--sl));display:none;width:min(290px,64vw);background:rgba(20,92,58,.9);color:#fff;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.3;z-index:3}.toy #mis{border:3px solid #fff;box-shadow:0 4px 0 rgba(42,33,64,.45)}
+#mis b{display:block;font-size:15.5px}#mis span{display:block}#mis .mb{height:9px;border-radius:9px;background:rgba(0,0,0,.35);margin-top:6px;overflow:hidden}#mis .mb i{display:block;height:100%;background:#8dffbd;transition:width .2s}
+#bossbar{top:calc(104px + var(--st))!important}#bossbar span{display:inline-block;background:rgba(42,33,64,.8);border-radius:999px;padding:1px 14px}.touch #bossbar{top:calc(150px + var(--st))!important}@media(max-width:560px){.touch #bossbar{top:calc(246px + var(--st))!important}}
+#misSkip{pointer-events:auto;margin-top:7px;min-height:34px;font-size:12.5px;padding:3px 10px;background:#fff;color:#2a2140}#misSkip[hidden]{display:none}.touch #misSkip kbd{display:none}#misSkip kbd{font:600 11px Archivo;background:#e8e3f5;border-radius:4px;padding:0 5px}
+.mis-on.touch #stats{display:none}
+#logro{position:fixed;left:50%;bottom:calc(118px + var(--sb));transform:translate(-50%,24px);opacity:0;transition:.35s;pointer-events:none;z-index:4;background:#ffd23f;color:#2a2140;border:3px solid #2a2140;border-radius:16px;padding:7px 18px;text-align:center;font-size:14px;font-weight:600;max-width:min(420px,84vw);box-shadow:0 4px 0 #2a2140}#logro b{display:block;font-size:17px}#logro.show{opacity:1;transform:translate(-50%,0)}
+.touch #logro{bottom:auto;top:calc(300px + var(--st))}
+#start .go.albb{background:#7fd6c2;color:#2a2140;text-shadow:none}
+.card.album{max-width:860px}.card.album h2{margin:0 0 4px;font-size:28px}.card.album .lead{margin:0 0 12px;font-size:15px}
+#albGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.cromo{background:#fff;border:3px solid #cfc6b5;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px}.cromo canvas{width:100%;aspect-ratio:260/150;border-radius:10px;background:#d8d2c4;filter:grayscale(1) brightness(.75)}.cromo:not(.seen):not(.got) canvas{background:repeating-linear-gradient(45deg,#d8d2c4 0 12px,#cbc4b4 12px 24px)}
+.cromo.seen{border-color:#7f94b8}.cromo.got{border-color:#2a2140;background:#fff6d6;box-shadow:0 4px 0 #2a2140}.cromo.got canvas{filter:none}.cromo h3{margin:0;font-size:16px;line-height:1.15}.cromo p{margin:0;font-size:13.5px;line-height:1.38;color:#4d463c}.cromo button{margin-top:auto;font-size:14px;background:#1d6fc4;color:#fff;min-height:40px}
+.card.album #albBack{margin-top:14px;position:sticky;bottom:0}
+@media(max-width:560px){#albGrid{grid-template-columns:1fr}.cromo{display:grid;grid-template-columns:112px 1fr;align-items:start}.cromo canvas{grid-row:span 3}}
+#vOpts .lock{position:relative;opacity:.62}#vOpts .lock::after{content:"🔒";position:absolute;right:2px;top:-4px;font-size:13px}#vLock{margin:8px 0 0;padding:7px 11px;border-radius:10px;background:#fff0b3;font-size:13.5px;font-weight:600}
+#shareCv{display:block;width:min(230px,60%);margin:0 auto 8px;border-radius:14px;border:3px solid var(--ink)}#shareCv[hidden]{display:none}.go.share{background:#d6338a;color:#fff;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -377,6 +394,8 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 <div id="shud" class="hud"><div class="hp"><div id="hpbar"></div></div><span id="wname" title="Cambiar de arma (1, 2, 3, 4)">Pistola</span><span id="ammo">12 / 48</span><span id="kills">Oleada 1</span><span id="score">0</span></div>
 <div id="mpTag" class="hud"></div>
 <div id="chat"><div id="chLog" aria-live="polite"></div><form id="chForm" autocomplete="off"><div id="chQuick"></div><input id="chIn" maxlength="120" enterkeyhint="send" autocomplete="off" placeholder="Escribe y pulsa Intro" aria-label="Mensaje para la sala"></form></div>
+<div id="mis" class="hud"><b></b><span></span><div class="mb"><i></i></div><button type="button" id="misSkip" hidden>Saltar <kbd>Retroceso</kbd></button></div>
+<div id="logro" role="status"><b></b><span></span></div>
 <div id="bossbar" class="hud"><span>👑 Gran mantaruja</span><div class="bb"><b></b></div></div>
 <div id="combo"></div><div id="hitm"></div><div id="banner"><b></b><span></span></div><div id="pops"></div>
 <div id="keys" class="hud"><kbd>WASD</kbd> andar · <kbd>Shift</kbd> correr · <kbd>Espacio</kbd> saltar<br><kbd>F</kbd> vuelo · <kbd>M</kbd> mapa · <kbd>T</kbd> lugares · <kbd>L</kbd> rótulos · <kbd>V</kbd> vista · <kbd>N</kbd> sonido · <kbd>C</kbd> coche · <kbd>Esc</kbd> pausa<br><kbd>Clic izq.</kbd> avanzar · <kbd>Clic der.</kbd> retroceder · <kbd>Rueda</kbd> velocidad/altura · <kbd>Doble clic</kbd> ir allí</div>
@@ -398,7 +417,8 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
     <div class="hbtns">
       <button class="go" id="play" disabled>Cargando…</button>
       <button class="go hunt" id="hunt" disabled>Empezar la caza</button>
-      <div class="hrow"><button class="go vestb" id="vestBtn">Vestuario</button><button class="go help" id="helpBtn">Instrucciones</button></div>
+      <div class="hrow"><button class="go albb" id="albBtn">Álbum</button><button class="go vestb" id="vestBtn">Vestuario</button></div>
+      <button class="go help" id="helpBtn">Instrucciones</button>
       <button class="go mp mp-only" id="mpBtn">Jugar con amigos</button>
       <p class="mpnote" id="mpNote" hidden></p>
       <button class="ghost" id="quitHunt">Salir de la caza y explorar</button>
@@ -446,6 +466,15 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 
     <h3>Vestuario</h3>
     <p>En «Vestuario» eliges la trama y los colores del gorro, la camiseta y el pantalón de tu personaje. Se guarda en este dispositivo. Verás tu ropa con la vista desde detrás<span class="mp-only">, y tus amigos la verán en la sala</span>.</p>
+
+    <h3>Misiones, jefes y álbum</h3>
+    <ul>
+      <li><b>Misiones:</b> en la caza en solitario te sale un encargo por oleada: rescatar vecinos, defender un lugar, llevar medicinas o afinar la puntería. Sigue la luz verde. Dan vida, munición, un potenciador y experiencia; no dan puntos.</li>
+      <li><b>Jefes:</b> cada cinco oleadas, uno te espera en un monumento: el espíritu de las termas, el campanero fantasma y la culebra del castillo.</li>
+      <li><b>Álbum:</b> visita los 12 lugares, explorando o cazando, y acierta dos preguntas de cada uno para conseguir su cromo.</li>
+      <li><b>Ropa que se gana:</b> en el Vestuario, toca una prenda con candado para ver cómo se consigue.</li>
+      <li><b>Compartir:</b> al terminar una partida puedes guardar una imagen con tu resultado.</li>
+    </ul>
 
     <h3>Los vecinos</h3>
     <p>Por las calles hay gente que pasea, charla, mira el móvil o vuelve a casa. Te saludan si pasas cerca, se apartan del coche y se refugian cuando hay tiros, tormenta o mantarujas. No puedes hacerles daño.</p>
@@ -530,6 +559,15 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
   </div></div>
 </div>
 
+<div class="panel" id="album" style="display:none">
+  <div class="card album"><div class="body">
+    <h2>Álbum de Alange</h2>
+    <p class="lead"><b id="albN"></b> · Visita cada lugar y acierta dos preguntas sobre él para conseguir su cromo.</p>
+    <div id="albGrid"></div>
+    <button type="button" class="go" id="albBack">Volver</button>
+  </div></div>
+</div>
+
 <div class="panel" id="vest" style="display:none">
   <div class="card vest"><div class="body">
     <h2>Vestuario</h2>
@@ -538,6 +576,7 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
         <div class="vbtns"><button type="button" id="vRand">Al azar</button><button type="button" id="vReset">Restablecer</button></div></div>
       <div class="vright">
         <div class="vtabs" role="group" aria-label="Prenda"><button type="button" data-part="h">Gorro</button><button type="button" data-part="s">Camiseta</button><button type="button" data-part="p">Pantalón</button></div>
+        <p id="vLock" role="status" hidden></p>
         <div id="vOpts"></div>
       </div>
     </div>
@@ -580,6 +619,8 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
     <div class="xp" id="endXp"></div>
     <p class="rec" id="endRec"></p>
     <div id="endOnline" class="online-only"></div>
+    <canvas id="shareCv" hidden role="img" aria-label="Imagen con el resultado de tu partida"></canvas>
+    <button class="go share" type="button" id="shareBtn" disabled>Compartir</button>
     <button class="go" id="endAgain">Otra partida</button>
     <button class="ghost" id="endExplore" style="width:100%;margin-top:8px">Volver a explorar</button>
     <a class="ghost btnlink online-only" href="stats.html" target="_blank" rel="noopener">Ranking y estadísticas completas</a>
@@ -2664,6 +2705,7 @@ const toggleMap = () => {
     for (const L of D.labels) { const [x, y] = toImg(L.x, L.z, bigc.width, bigc.height); bg.fillStyle = '#b6583c'; bg.beginPath(); bg.arc(x, y, 5, 0, 7); bg.fill(); bg.fillStyle = '#fff'; bg.strokeStyle = 'rgba(0,0,0,.7)'; bg.lineWidth = 3; const t = L.n.split(' · ')[0]; bg.strokeText(t, x, y - 9); bg.fillText(t, x, y - 9); }
     if (SHOOT.on && RACE.on) { drawObs(bg, (x, z) => toImg(x, z, bigc.width, bigc.height), 3); for (const i of RACE.sites) { const [kx, ky] = toImg(KITS[i].x, KITS[i].z, bigc.width, bigc.height); drawFlag(bg, kx, ky, RACE.done.has(i)); } }
     else if (SHOOT.on) for (const K of KITS) { const [kx, ky] = toImg(K.x, K.z, bigc.width, bigc.height); drawKit(bg, kx, ky, 8, K.open); }
+    if (SHOOT.on) for (const q of [...MIS.marks(), ...SHOOT.ghosts.filter(G => G.T.solo && !G.dying)]) { const [px, py] = toImg(q.x, q.z, bigc.width, bigc.height); bg.fillStyle = q.T ? '#ff4d6d' : '#22c55e'; bg.strokeStyle = '#fff'; bg.lineWidth = 3; bg.beginPath(); bg.arc(px, py, 10, 0, 7); bg.fill(); bg.stroke(); }
     for (const p of MP.peers.values()) { const [px, py] = toImg(p.x, p.z, bigc.width, bigc.height); mpDot(bg, px, py, 8, p); }
     const [x, y] = toImg(player.x, player.z, bigc.width, bigc.height); drawArrow(bg, x, y, 11);
     playing = false;
@@ -3178,7 +3220,8 @@ const saveProg = p => { try { localStorage.setItem(PROG_KEY, JSON.stringify(p));
 const applySkin = id => { const k = SKINS.find(x => x.id === id) || SKINS[0]; metal.color.set(k.col); metal.emissive.set(k.glow ? '#5a3c00' : '#000000'); gunPicsOk = false; };
 const grantXP = () => {   // reparte la experiencia de la partida; devuelve el resumen para la pantalla final
   const P = loadProg(), before = P.lvl, d = SHOOT.daily;
-  let xp = Math.round(SHOOT.score / 10 + SHOOT.kills * 5 + Math.max(0, SHOOT.wave - 1) * 25), bonus = 0;
+  let xp = Math.round(SHOOT.score / 10 + SHOOT.kills * 5 + Math.max(0, SHOOT.wave - 1) * 25) + (SHOOT.xpx || 0), bonus = 0;
+  LOG.kills += SHOOT.kills; saveLog(); checkUnl();
   if (d && d.first) bonus = 250;
   P.xp += xp + bonus; P.total += xp + bonus;
   while (P.xp >= xpNeed(P.lvl)) { P.xp -= xpNeed(P.lvl); P.lvl++; P.pts++; }
@@ -3365,7 +3408,7 @@ const addGhost = (x, z, type, net) => {
   const o = { g, x, z, hx: x, hz: z, hp: net ? net.hp : T.hp * (1 + (SHOOT.wave - 1) * 0.04), type, T, ph: RNG() * 6.3, head: RNG() * 6.3, wanderT: 0, hitT: 0, dying: 0, chase: false, life: T.life || 0, sparkT: 0,
     id: net ? net.id : ++SHOOT.gid, ci, remote: !!net, tx: x, tz: z };
   o.mhp = o.hp;
-  if (T.boss) { g.add(makeCrown()); setTimeout(() => { if (SHOOT.on && !o.dying) { banner('¡La gran mantaruja!', 'Cazadla entre todos: cuando caiga empieza la carrera de banderas'); sfx('lamento', 1.5); } }, 2600); }
+  if (T.boss && !T.solo) { g.add(makeCrown()); setTimeout(() => { if (SHOOT.on && !o.dying) { banner('¡La gran mantaruja!', 'Cazadla entre todos: cuando caiga empieza la carrera de banderas'); sfx('lamento', 1.5); } }, 2600); }
   g.position.set(x, ground(x, z) + 0.35, z); SHOOT.group.add(g); SHOOT.ghosts.push(o); MP.gmap.set(o.id, o);
   return o;
 };
@@ -3400,6 +3443,7 @@ const spawnWave = n => {
     }
     if (nPacks && !SHOOT.gamIntro) { SHOOT.gamIntro = true; setTimeout(() => { if (SHOOT.on) { banner('¡Gamusinos!', 'Las mascotas de las mantarujas: las balas no les hacen nada. Saca el lanzallamas (tecla 4)'); sfx('gamusino'); } }, 2800); }
   }
+  if (!SHOOT.mp && n % 5 === 0) bossSpawn(n);
   if (SHOOT.mp && n === 5) {   // en grupo, la oleada 5 trae a la gran mantaruja
     const c = crew[RNG() * np | 0], b = pickSpread(near(55, 140, c).concat(near(30, 300, c)), 1, 0, avoid)[0];
     if (b) { const B = addGhost(b[0], b[1], 'gran'); B.hp = B.mhp = 1000 + 900 * np; }
@@ -3450,6 +3494,7 @@ const killGhost = (G, head, dist) => {
   ghostFX(G.g.position.clone().setY(G.g.position.y + G.T.s), G.g.userData.mat.color, G.type === 'tanque' || G.type === 'dorada');
   SHOOT.slow = SHOOT.mp ? 0 : G.type === 'tanque' || G.type === 'dorada' ? 0.14 : 0.08; SHOOT.shake = Math.max(SHOOT.shake, G.type === 'tanque' ? 1 : 0.45);
   hitMark(true); updCombo(true);
+  if (G.T.solo) bossDead(G);
   const chance = { normal: 0.08, rapida: 0.12, tanque: 0.4, dorada: 1 }[G.type] * SHOOT.pdrop;
   if (RNG() < chance) dropPower(G.x, G.z);
 };
@@ -3645,18 +3690,19 @@ const openQuiz = K => {
   quizKit = K; const [q, ...ans] = nextQuestion(K.k), right = ans[0];
   if (document.exitPointerLock) document.exitPointerLock();
   playing = false; mouse.fwd = mouse.back = 0; SHOOT.fire = false; SHOOT.zoom = false; drag = null;
-  document.getElementById('qPlace').textContent = `Botiquín · ${K.name}`;
+  document.getElementById('qPlace').textContent = K.album ? `Álbum · ${K.name}` : `Botiquín · ${K.name}`;
   document.getElementById('qText').textContent = q;
   const box = document.getElementById('qOpts'); box.textContent = '';
-  const res = document.getElementById('qRes'), go = document.getElementById('qGo'); res.hidden = true; go.hidden = true; go.textContent = 'Seguir cazando';
+  const res = document.getElementById('qRes'), go = document.getElementById('qGo'); res.hidden = true; go.hidden = true; go.textContent = K.album ? 'Volver al álbum' : 'Seguir cazando';
   ans.slice().sort(() => Math.random() - 0.5).forEach((a, i) => {
     const b = document.createElement('button'); b.innerHTML = `<b>${'ABC'[i]}</b>`; b.append(a);
     b.onclick = () => {
       const good = a === right;
       for (const o of box.children) { o.disabled = true; if (o.lastChild.textContent === right) o.classList.add('ok'); }
       if (!good) b.classList.add('ko');
-      useKit(K, good);
-      res.hidden = false; res.textContent = good ? '¡Correcto! Recuperas toda la vida.' : `Has fallado: la respuesta era «${right}». Este botiquín se cierra; busca otro.`;
+      if (!K.album) useKit(K, good); else sfx(good ? 'power' : 'dolor');
+      if (good) cardGot(K.k, q);
+      res.hidden = false; res.textContent = K.album ? good ? '¡Correcto!' : `Has fallado: la respuesta era «${right}». Prueba con otra pregunta.` : good ? '¡Correcto! Recuperas toda la vida.' : `Has fallado: la respuesta era «${right}». Este botiquín se cierra; busca otro.`;
       res.style.color = good ? '#2f8f3e' : '#b3262e';
       go.hidden = false; go.focus();
     };
@@ -3670,7 +3716,7 @@ const useKit = (K, good) => {
   updHud();
 };
 document.getElementById('qGo').onclick = () => {
-  quizEl.style.display = 'none'; const K = quizKit; quizKit = null; play();
+  quizEl.style.display = 'none'; const K = quizKit; quizKit = null; if (K && K.album) return ALBUM.open(); play();
   if (!K) return;
   const left = KITS.filter(k => k.open).length;
   if (!left) { for (const k of KITS) setKitOpen(k, true); banner('Botiquines abiertos de nuevo', `Has pasado por los ${KITS.length}: todos vuelven a tener pregunta`); sfx('superada'); }
@@ -3714,7 +3760,7 @@ const startHunt = w => {
   Object.assign(SHOOT, { on: true, hp: 100 + 10 * U('vida'), maxHp: 100 + 10 * U('vida'), cfg, daily: dc, lvl: PR.lvl, pdur: 1 + 0.2 * U('duracion'), pdrop: (1 + 0.25 * U('botin')) * (cfg.drop || 1),
     pows: [], pw: { lenta: 0, infinita: 0, iman: 0, doble: 0 }, hurtT: 0, kills: 0, shots: 0, hits: 0, t0: performance.now(), cool: 0, reload: 0, fire: false, zoom: false, ghosts: [], boxes: [],
     score: 0, combo: 0, comboT: 0, bestCombo: 0, wave: 0, between: 0, waveT: 0, slow: 0, shake: 0, alive: 0, sent: false,
-    gid: 0, mp: MP.on, guest: !!H, hid: H ? H.h : MP.on ? 1 + Math.random() * 1e9 | 0 : 0, down: false, over: false });
+    gid: 0, mp: MP.on, guest: !!H, hid: H ? H.h : MP.on ? 1 + Math.random() * 1e9 | 0 : 0, down: false, over: false, xpx: 0, saved0: LOG.saved });
   track('inicio', MP.on ? 'grupo' : HMODE);
   if (MP.on) { MP.lastHid = SHOOT.hid; mpSay(''); }
   SHOOT.st = { w0: w, ws: { pistola: 0, escopeta: 0, carabina: 0, laser: 0, llamas: 0 }, wh: { pistola: 0, escopeta: 0, carabina: 0, laser: 0, llamas: 0 }, wk: { pistola: 0, escopeta: 0, carabina: 0, laser: 0, llamas: 0 }, laserT: 0, gams: 0,
@@ -3735,14 +3781,16 @@ const startHunt = w => {
   pwrTxt = 'x';
   hideLaser();
   placeKits();
+  MIS.reset();
   if (SHOOT.guest) { banner('Caza en grupo', `Te unes a la caza de ${H.n}`); sfx('oleada'); }
   else if (MP.on && MP.peers.size) { SHOOT.between = 3; banner('Caza en grupo', 'Preparados… las mantarujas salen en 3 segundos'); }   // da tiempo a que entren los demás
-  else spawnWave(1);
-  setTimeout(() => { if (SHOOT.on) banner('Botiquines en los monumentos', 'Responde bien a su pregunta y recuperas toda la vida. Solo una oportunidad en cada uno'); }, daily ? 9800 : 6800);
-  setTimeout(() => { if (SHOOT.on && !SHOOT.laser) banner('Hay un arma láser escondida', 'Busca el haz de luz azul que sube al cielo'); }, daily ? 6200 : 3200);
+  else if (!TUT.start()) spawnWave(1);
+  setTimeout(() => { if (SHOOT.on && !TUT.on) banner('Botiquines en los monumentos', 'Responde bien a su pregunta y recuperas toda la vida. Solo una oportunidad en cada uno'); }, daily ? 9800 : 6800);
+  setTimeout(() => { if (SHOOT.on && !SHOOT.laser && !TUT.on) banner('Hay un arma láser escondida', 'Busca el haz de luz azul que sube al cielo'); }, daily ? 6200 : 3200);
   if (daily) setTimeout(() => { if (SHOOT.on && SHOOT.wave === 1) banner(`Reto diario: ${cfg.name}`, cfg.txt); }, 2900);
 };
 const endHunt = (silent) => {
+  MIS.stop(); if (TUT.on) { TUT.on = false; misHud(); }
   beam.visible = false; SHOOT.laser = false;
   SHOOT.on = false; SHOOT.fire = false; SHOOT.zoom = false;
   if (SHOOT.group) { scene.remove(SHOOT.group); SHOOT.group = null; }
@@ -3846,6 +3894,7 @@ const showOnline = async () => {
 if (ONLINE) { track('visita'); setTimeout(flushPending, 4000); }
 
 const finish = win => {
+  MIS.stop(); SHARE.prep();
   playing = false; SHOOT.fire = false; SHOOT.st.death = [Math.round(player.x), Math.round(player.z)]; SHOOT.over = true;
   if (document.exitPointerLock) document.exitPointerLock();
   quizEl.style.display = 'none'; startEl.style.display = 'none'; huntEls.weap.style.display = 'none';
@@ -3870,7 +3919,7 @@ const finish = win => {
     xe.append(Object.assign(document.createElement('div'), { className: 'up', textContent: `¡Subes a nivel ${P.lvl}! +${X.up} punto${X.up > 1 ? 's' : ''} de mejora${X.skins.length ? ` · nuevo acabado: ${X.skins.map(k => k.name).join(', ')}` : ''}` }));
     setTimeout(() => sfx('nivel'), 500);
   }
-  document.getElementById('endTxt').textContent = `Has aguantado hasta la oleada ${SHOOT.wave} en ${mm} min ${ss} s.`;
+  { const v = LOG.saved - SHOOT.saved0; document.getElementById('endTxt').textContent = `Has aguantado hasta la oleada ${SHOOT.wave} en ${mm} min ${ss} s.${MIS.done ? ` Misiones cumplidas: ${MIS.done}.` : ''}${v ? ` Vecinos a salvo: ${v}.` : ''}`; }
   const tag = k => nr[k] !== undefined && r.games > 1 ? '<span class="nr">RÉCORD</span>' : '';
   document.getElementById('endStats').innerHTML =
     `<div class="big">Puntuación<b>${fmt(SHOOT.score)}</b>${tag('score')}</div>` +
@@ -4138,7 +4187,7 @@ const shooterStep = (dt0, t) => {
     }
     if (G.T.flee || G.remote || G.T.pet) {}
     else if (G.chase) {
-      const sp = (2.1 + (G.ph % 1) * 0.6) * G.T.spd * SHOOT.spd * dt;
+      const sp = (2.1 + (G.ph % 1) * 0.6) * G.T.spd * (G.T.solo ? bossStep(G, dt, t, dist) : SHOOT.spd) * dt;
       const k = Math.min(1, dt * 5), go = dist > 1.0 * G.T.s ? 1 : 0; G.vx = (G.vx || 0) + (dx / (dist || 1) * go - (G.vx || 0)) * k; G.vz = (G.vz || 0) + (dz / (dist || 1) * go - (G.vz || 0)) * k;
       G.x += G.vx * sp; G.z += G.vz * sp;   // atraviesan paredes: son fantasmas; arrancan y giran con inercia
     } else {
@@ -4163,6 +4212,7 @@ const shooterStep = (dt0, t) => {
       const dy = Math.atan2(Math.sin(want - G.yw), Math.cos(want - G.yw)), st = dy * Math.min(1, dt * (G.chase ? 7 : 2.4)); G.yw += st;   // giran poco a poco, se ladean en la curva y se echan hacia delante al acelerar
       const v = Math.min(8, Math.hypot(G.x - G.ox, G.z - G.oz) / c); G.ox = G.x; G.oz = G.z; const e = Math.min(1, dt * 5);
       G.bk += (Math.max(-0.35, Math.min(0.35, -st / c * 0.13)) - G.bk) * e; G.pt += ((G.T.pet ? -Math.cos(G.hop || 0) * Math.sign(Math.sin(G.hop || 0)) * 0.22 : Math.min(0.3, v * 0.055)) - G.pt) * (G.T.pet ? 1 : e);
+      if (G.T.solo) bossAfter(G, t);
       g.rotation.order = 'YXZ'; g.rotation.set(G.pt, G.yw, G.bk + Math.sin(t * 2.3 + G.ph) * 0.05 + Math.sin(t * 1.1 + G.ph * 2) * 0.04); }
     G.hitT -= dt; m.emissive.set(G.hitT > 0 ? '#ffffff' : m.color).multiplyScalar(G.hitT > 0 ? 0.9 : G.T.em + NIGHT * 0.38);   // de noche las sábanas brillan
     if (G.burnT > 0) { G.burnT -= dt; m.emissive.set('#ff5a00').multiplyScalar(0.7 * Math.min(1, G.burnT)); if (Math.random() < dt * 14) burst(g.position.clone().setY(g.position.y + G.T.s * 1.2), Math.random() < 0.5 ? '#ff9a2a' : '#ff4d1a', 1, 1.5); }
@@ -4174,7 +4224,7 @@ const shooterStep = (dt0, t) => {
   }
   SHOOT.alive = SHOOT.ghosts.filter(G => !G.dying).length;
   if (SHOOT.alive === 0 && SHOOT.between <= 0 && SHOOT.wave > 0 && !SHOOT.guest && !RACE.on) waveCleared();
-  { const B = SHOOT.ghosts.find(G => G.T.boss && !G.dying); bossEl.style.display = B ? 'block' : 'none'; if (B) bossFill.style.width = Math.max(0, B.hp / B.mhp * 100) + '%'; }
+  { const B = SHOOT.ghosts.find(G => G.T.boss && !G.dying); bossEl.style.display = B ? 'block' : 'none'; if (B) bossEl.firstElementChild.textContent = '👑 ' + B.T.name; if (B) bossFill.style.width = Math.max(0, B.hp / B.mhp * 100) + '%'; }
   // anfitrión: al caer la gran mantaruja empieza la carrera
   if (SHOOT.mp && !SHOOT.guest && !RACE.on && SHOOT.ghosts.some(G => G.T.boss && G.dying)) raceBegin();
   // vida: regenera despacio si nadie te toca
@@ -4195,6 +4245,7 @@ const drawHuntMini = (g, cx, cy, s) => {
     for (const i of RACE.sites) { const K = KITS[i], mine = RACE.done.has(i); let dx = (K.x - player.x) * s, dz = (K.z - player.z) * s; const d = Math.hypot(dx, dz); if (d > 88) { if (mine) continue; dx *= 88 / d; dz *= 88 / d; } drawFlag(g, cx + dx, cy + dz, mine); }
   } else
   for (const K of KITS) { let dx = (K.x - player.x) * s, dz = (K.z - player.z) * s; const d = Math.hypot(dx, dz); if (d > 92) { if (!K.open) continue; dx *= 92 / d; dz *= 92 / d; } drawKit(g, cx + dx, cy + dz, d > 92 ? 5 : 6.5, K.open); }
+  for (const q of MIS.marks()) { let dx = (q.x - player.x) * s, dz = (q.z - player.z) * s; const d = Math.hypot(dx, dz); if (d > 86) { dx *= 86 / d; dz *= 86 / d; } g.fillStyle = '#22c55e'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(cx + dx, cy + dz, 8, 0, 7); g.fill(); g.stroke(); }
   for (const b of SHOOT.boxes) { const x = cx + (b.position.x - player.x) * s, y = cy + (b.position.z - player.z) * s; if (x < 0 || y < 0 || x > 200 || y > 200) continue; g.fillStyle = '#e8c547'; g.strokeStyle = '#1d1d1d'; g.lineWidth = 1.5; g.fillRect(x - 3.5, y - 3.5, 7, 7); g.strokeRect(x - 3.5, y - 3.5, 7, 7); }
   for (const G of SHOOT.ghosts) { if (G.dying) continue; const x = cx + (G.x - player.x) * s, y = cy + (G.z - player.z) * s; if (x < 0 || y < 0 || x > 200 || y > 200) continue; g.fillStyle = '#' + G.g.userData.mat.color.getHexString(); g.strokeStyle = G.type === 'dorada' ? '#fff' : '#000'; g.lineWidth = G.type === 'dorada' ? 2.5 : 1.5; g.beginPath(); g.arc(x, y, G.type === 'tanque' ? 6 : G.type === 'dorada' ? 6.5 : 4.5, 0, 7); g.fill(); g.stroke(); }
 };
@@ -4516,7 +4567,7 @@ const AMB = (() => {
     };
     const born = (p, n, lead, inside) => {
       const r = Math.random(), kind = lead && lead.kind !== 'nino' && r < 0.3 ? 'nino' : r < 0.22 ? 'mayor' : 'adulto', fem = Math.random() < 0.5;
-      Object.assign(p, { on: true, kind, fem, skirt: fem && Math.random() < 0.45, hat: Math.random() < (kind === 'mayor' ? 0.5 : 0.18), shoe: pick(SHOE), n, prev: null, tx: n.x, tz: n.z, x: inside ? n.dx : n.x, z: inside ? n.dz : n.z, yaw: inside ? Math.atan2(n.x - n.dx, n.z - n.dz) : rnd(0, 6.28), v: 0, yr: 0,
+      Object.assign(p, { on: true, cap: false, kind, fem, skirt: fem && Math.random() < 0.45, hat: Math.random() < (kind === 'mayor' ? 0.5 : 0.18), shoe: pick(SHOE), n, prev: null, tx: n.x, tz: n.z, x: inside ? n.dx : n.x, z: inside ? n.dz : n.z, yaw: inside ? Math.atan2(n.x - n.dx, n.z - n.dz) : rnd(0, 6.28), v: 0, yr: 0,
         size: kind === 'nino' ? rnd(0.62, 0.74) : kind === 'mayor' ? rnd(0.9, 0.97) : rnd(0.95, 1.08), pace: kind === 'mayor' ? rnd(0.62, 0.85) : kind === 'nino' ? rnd(1.25, 1.6) : rnd(1.05, 1.5), stoop: kind === 'mayor' ? rnd(0.16, 0.3) : rnd(-0.03, 0.06), cane: kind === 'mayor' && Math.random() < 0.6, swing: rnd(0.75, 1.25), sway: fem ? rnd(1, 1.6) : rnd(0.6, 1), seed: rnd(0, 100),
         ph: Math.random(), st: inside ? 'sale' : 'anda', t: rnd(3, 14), hello: rnd(0, 8), scare: 0, think: rnd(0, 0.3), lead: lead || null, mate: null, buddy: lead || null, hy: 0, hp: 0, lx: 0, lz: 0, look: 0, gone: 1, hops: 0, stuck: 0, thr: null, talk: 0,
         w: { movil: 0, llama: 0, charla: 0, saluda: 0, miedo: 0, agacha: 0, cruza: 0, jarra: 0, jadea: 0, lluvia: 0 }, act: '', actT: 0, g: 0, ey: ground(n.x, n.z) });
@@ -4538,7 +4589,7 @@ const AMB = (() => {
     let shots = 0, bang = 0;
     const brain = (p, S, px, pz) => {   // decisiones, unas 5 veces por segundo y cada uno a su ritmo
       const dp = Math.hypot(p.x - px, p.z - pz), th = threatOf(p), noise = bang > 0 && dp < 38;
-      if (p.st === 'sale' || p.st === 'entra') return;
+      if (p.st === 'sale' || p.st === 'entra' || p.cap) return;
       if (th && th[3]) {
         if (p.mate) { p.mate.mate = null; p.mate = null; }
         if (p.st !== 'aparta') { p.st = 'aparta'; const at = q => blocked(p.x + th[4] * q * 1.6, p.z + th[5] * q * 1.6, p.ey); p.sd = at(th[3]) && !at(-th[3]) ? -th[3] : th[3]; if (Math.random() < 0.6) say(p, pick(['¡Cuidado!', '¡Más despacio!', '¡Eh, que hay gente!'])); }
@@ -4566,7 +4617,8 @@ const AMB = (() => {
       if ((p.think -= dt) <= 0) { p.think = rnd(0.12, 0.28); brain(p, S, px, pz); }
       let want = 0, face = null, turn = 2.6, acc = 1.7;
       const go = v => { want = v; face = Math.atan2(p.tx - p.x, p.tz - p.z); }, dT = Math.hypot(p.tx - p.x, p.tz - p.z);
-      if (p.st === 'sale') { go(p.pace * 0.8); if (dT < 0.4) { p.st = 'anda'; p.t = rnd(6, 20); next(p); } }
+      if (p.cap) { p.act = 'agacha'; p.actT = 1; p.lx = px; p.lz = pz; p.look = 1; if (Math.hypot(px - p.x, pz - p.z) < 14 && p.hello <= 0) { p.hello = 5; say(p, pick(['¡Socorro!', '¡Aquí, ayuda!', '¡No me dejes!'])); } }
+      else if (p.st === 'sale') { go(p.pace * 0.8); if (dT < 0.4) { p.st = 'anda'; p.t = rnd(6, 20); next(p); } }
       else if (p.st === 'entra') { go(p.scare > 0 ? 3 : p.pace * 0.8); p.gone = Math.min(1, Math.max(0, dT / 0.45)); if (dT < 0.1) { leave(p); return; } }
       else if (p.st === 'susto') { face = Math.atan2(p.lx - p.x, p.lz - p.z); turn = 7; if (p.actT <= 0) { p.st = p.kind !== 'nino' && p.thr[2] > 9 && Math.random() < 0.2 ? 'agacha' : 'huye'; p.actT = 0; p.hops = 0; p.t = rnd(3, 5); if (p.st === 'huye') next(p, p.thr); } }
       else if (p.st === 'aparta') { face = Math.atan2(p.thr[4] * p.sd, p.thr[5] * p.sd); turn = 8; if (p.t <= 0) { p.st = 'para'; p.act = 'jarra'; p.actT = p.t = rnd(1.5, 3); p.look = 2.5; } }
@@ -4664,7 +4716,7 @@ const AMB = (() => {
           const n = pick(c), far = Math.hypot(n.x - px, n.z - pz) > 60, q = Math.random() < 0.32 && alive + 1 < quota ? L.find(o => !o.on && o !== p) : null;   // cerca, salen de su casa; lejos, ya van andando
           born(p, n, null, !far); p.off = false; alive++; if (q) { born(q, n, p, !far); q.off = false; q.x += 0.4; alive++; }
         }
-        const d = Math.hypot(p.x - px, p.z - pz); if (d > 135) { leave(p); p.re = 0.2; hide(p); p.off = true; continue; }
+        const d = Math.hypot(p.x - px, p.z - pz); if (d > 135 && !p.cap) { leave(p); p.re = 0.2; hide(p); p.off = true; continue; }
         step1(p, dt, t, S, px, pz); if (!p.on) { hide(p); p.off = true; continue; } pose(p, dt, t);
       }
       for (const q in PZ) PZ[q].instanceMatrix.needsUpdate = true;
@@ -4672,7 +4724,9 @@ const AMB = (() => {
     for (const p of L) { hide(p); p.off = true; }
     // al empezar, el pueblo ya está en marcha
     const seed = (px, pz) => { const c = nearNodes(px, pz, 90).filter(n => Math.hypot(n.x - px, n.z - pz) > 7 && links(n).length); for (const p of L) if (c.length && !p.on && Math.random() < 0.8) { born(p, pick(c), null, false); p.off = false; } };
-    return { step, seed, L, PZ, B, nodes, links, born, leave };
+    const captive = n => { const p = L.find(o => !o.on) || L.filter(o => !o.cap && o.st !== 'entra').sort((a, b) => Math.hypot(b.x - player.x, b.z - player.z) - Math.hypot(a.x - player.x, a.z - player.z))[0]; if (!p) return null; if (p.on) leave(p); born(p, n, null, false); p.off = false; p.cap = true; p.st = 'para'; p.t = 1e9; p.hello = 0; p.kind = p.kind === 'nino' ? 'adulto' : p.kind; return p; };
+    const free = (p, ok) => { if (!p.cap) return; p.cap = false; p.st = 'entra'; p.tx = p.n.dx; p.tz = p.n.dz; p.scare = 6; p.act = ok ? 'saluda' : ''; p.actT = 1.4; };
+    return { step, seed, captive, free, L, PZ, B, nodes, links, born, leave };
   })();
 
   // ===================== TIEMPO =====================
@@ -5067,7 +5121,7 @@ const raceTable = () => {
 const ROPA_KEY = 'alange-ropa-v1';
 const RCOL = [['Naranja', '#ff5a2a'], ['Azul', '#3e95ea'], ['Amarillo', '#ffd23f'], ['Morado', '#b06bff'], ['Verde', '#2ec27e'], ['Rosa', '#ff6fae'],   // los seis primeros, los de PCOL
   ['Blanco cal', '#f6f1e7'], ['Negro', '#2b2735'], ['Gris', '#9a9aae'], ['Vaquero', '#3b5b8c'], ['Almagre', '#a83226'], ['Marrón', '#7a4a2c'],
-  ['Arena', '#d9bd8b'], ['Oliva', '#6b7a35'], ['Celeste', '#9fd8f5'], ['Menta', '#a0e7c5']];
+  ['Arena', '#d9bd8b'], ['Oliva', '#6b7a35'], ['Celeste', '#9fd8f5'], ['Menta', '#a0e7c5'], ['Oro', '#f0b400']];
 const RPAT = [
   ['Liso', () => {}],
   ['Marinera', (x, n) => { for (let i = 0; i < 4; i++) x.fillRect(0, i * n / 4, n, n / 8); }],
@@ -5082,7 +5136,7 @@ const RPAT = [
   ['Greca', (x, n) => { const q = n / 16; x.lineWidth = q * 0.95; for (let k = 0; k < 4; k++) { const X = (k % 2) * n / 2, Y = (k >> 1) * n / 2; x.beginPath();   // meandro, como en los mosaicos romanos
     for (const [a, b] of [[0, 6.5], [1.5, 6.5], [1.5, 1.5], [6.5, 1.5], [6.5, 5], [4, 5], [4, 3.3]]) x.lineTo(X + a * q, Y + b * q); x.moveTo(X + 1, Y + 6.5 * q); x.lineTo(X + 8 * q, Y + 6.5 * q); x.stroke(); } }],
 ];
-const RHAT = ['Gorra', 'Gorro de lana', 'Sombrero', 'Boina', 'Sin gorro'];
+const RHAT = ['Gorra', 'Gorro de lana', 'Sombrero', 'Boina', 'Sin gorro', 'Corona de laurel'];
 const RMAX = [RHAT, RPAT, RCOL, RCOL, RPAT, RCOL, RCOL, RPAT, RCOL, RCOL].map(a => a.length);
 const ropaOk = a => Array.isArray(a) && a.length === RMAX.length && a.every((v, i) => Number.isInteger(v) && v >= 0 && v < RMAX[i]) ? a.slice() : null;
 const ropaDef = c => [0, 0, c, 6, 0, 9, 6, 0, c, 6];
@@ -5099,7 +5153,7 @@ const AVG = (() => {
   return { torso: cap(0.25, 0.26), hip: tube(sph(0.262), 0.262), leg: cap(0.115, 0.3), sleeve: cap(0.088, 0.13), arm: new THREE.CapsuleGeometry(0.062, 0.2, 3, 10), hand: sph(0.078), shoe: BOXG(0.19, 0.13, 0.32, 0.05),
     head: sph(0.24), hair: sph(0.257, Math.PI * 0.5), eye: new THREE.SphereGeometry(0.04, 8, 6),
     crown: dome(sph(0.262, Math.PI * 0.5), 0.262), visor: dome(BOXG(0.34, 0.04, 0.22, 0.02), 0.26), fold: tube(new THREE.TorusGeometry(0.245, 0.045, 8, 22).rotateX(Math.PI / 2), 0.26), pom: sph(0.075),
-    brim: dome(new THREE.CylinderGeometry(0.46, 0.48, 0.03, 26), 0.3), band: new THREE.CylinderGeometry(0.262, 0.266, 0.06, 22, 1, true), beret: dome(sph(0.31).scale(1, 0.36, 1), 0.31),
+    brim: dome(new THREE.CylinderGeometry(0.46, 0.48, 0.03, 26), 0.3), band: new THREE.CylinderGeometry(0.262, 0.266, 0.06, 22, 1, true), beret: dome(sph(0.31).scale(1, 0.36, 1), 0.31), leaf: dome(sph(0.075).scale(0.55, 1.25, 0.3), 0.1),
     skin: mat('#f2c29b'), dark: mat('#2a2140'), hairM: mat('#4a2f22'), shoeM: mat('#f1ede4') };
 })();
 const avBody = o => {   // muñeco de pie en el origen, mirando a +z
@@ -5117,6 +5171,7 @@ const avBody = o => {   // muñeco de pie en el origen, mirando a +z
   if (hat === 1) { add(AVG.crown, H, 0, 1.48, 0).scale.y = 1.15; add(AVG.fold, H, 0, 1.49, 0); add(AVG.pom, H, 0, 1.82, 0); }
   if (hat === 2) { add(AVG.crown, H, 0, 1.5, 0).scale.y = 0.95; add(AVG.brim, H, 0, 1.5, 0); add(AVG.band, AVG.dark, 0, 1.54, 0); }
   if (hat === 3) { const b = add(AVG.beret, H, 0.05, 1.6, -0.02); b.rotation.z = -0.2; }
+  if (hat === 5) for (let i = 0; i < 16; i++) { const a = 0.35 + i / 15 * (Math.PI * 2 - 0.7), f = add(AVG.leaf, H, Math.sin(a) * 0.265, 1.55 + (i % 2) * 0.03, Math.cos(a) * 0.265); f.rotation.set(0, a, (i % 2 ? 0.5 : -0.5)); }
   const gun = new THREE.Group(); gun.rotation.y = Math.PI; gun.visible = false; g.add(gun);
   g.userData = { mats, gun, legs, arms, sw: 0 };
   return g;
@@ -5153,32 +5208,32 @@ const VEST = (() => {
   let part = 's', av = null, sc = null, cam = null, ang = 0.45, hold = null, dirty = true, cur = null;
   const save = () => { ROPA = cur.slice(); try { localStorage.setItem(ROPA_KEY, JSON.stringify(ROPA)); } catch (_) {} dirty = true; };
   const set = (i, v) => { cur[i] = v; save(); draw(); };
-  const row = (title, cls, items, sel, pick, off) => {
+  const row = (title, cls, items, sel, pick, lk) => {
     const h = Object.assign(document.createElement('h3'), { textContent: title }), d = document.createElement('div'); d.className = cls; d.setAttribute('role', 'group'); d.setAttribute('aria-label', title);
-    items.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === sel)); b.disabled = !!off; it(b); b.onclick = () => { const k = title; pick(i); const n = [...box.querySelectorAll('[role=group]')].find(q => q.getAttribute('aria-label') === k); if (n) n.children[i].focus({ preventScroll: true }); }; d.append(b); });
+    items.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === sel)); it(b); const id = lk + i, no = !unlocked(id) && i !== sel; if (no) { b.classList.add('lock'); b.setAttribute('aria-label', `${UNL[id][0]}, bloqueado. ${UNL[id][1]}`); } b.onclick = () => { const hint = $m('vLock'); hint.hidden = !no; if (no) { hint.textContent = `🔒 ${UNL[id][0]}: ${UNL[id][1].toLowerCase()} (${UNL[id][3]()}).`; return; } const k = title; pick(i); const n = [...box.querySelectorAll('[role=group]')].find(q => q.getAttribute('aria-label') === k); if (n) n.children[i].focus({ preventScroll: true }); }; d.append(b); });
     box.append(h, d);
   };
   const draw = () => {
     for (const b of el.querySelectorAll('[data-part]')) b.setAttribute('aria-pressed', String(b.dataset.part === part));
     const y = box.scrollTop, k = PART[part][0]; box.textContent = '';
     const none = part === 'h' && cur[0] === 4;
-    if (part === 'h') row('Modelo', 'vmod', RHAT.map(n => b => { b.textContent = n; }), cur[0], i => set(0, i));
+    if (part === 'h') row('Modelo', 'vmod', RHAT.map(n => b => { b.textContent = n; }), cur[0], i => set(0, i), 'g');
     if (!none) {
-      row('Trama', 'vpat', RPAT.map(([n], i) => b => { const c = tela(i, cur[k + 1], cur[k + 2], 64); c.setAttribute('aria-hidden', 'true'); b.append(c, Object.assign(document.createElement('small'), { textContent: n })); }), cur[k], i => { cur[k] = i; if (i && cur[k + 1] === cur[k + 2]) cur[k + 2] = cur[k + 1] === 6 ? 7 : 6; save(); draw(); });
+      row('Trama', 'vpat', RPAT.map(([n], i) => b => { const c = tela(i, cur[k + 1], cur[k + 2], 64); c.setAttribute('aria-hidden', 'true'); b.append(c, Object.assign(document.createElement('small'), { textContent: n })); }), cur[k], i => { cur[k] = i; if (i && cur[k + 1] === cur[k + 2]) cur[k + 2] = cur[k + 1] === 6 ? 7 : 6; save(); draw(); }, 't');
       const sw = RCOL.map(([n, c]) => b => { b.style.background = c; b.title = n; b.setAttribute('aria-label', n); });
-      row('Color', 'vcol', sw, cur[k + 1], i => set(k + 1, i));
-      if (cur[k]) row('Color de la trama', 'vcol', sw, cur[k + 2], i => set(k + 2, i));
+      row('Color', 'vcol', sw, cur[k + 1], i => set(k + 1, i), 'c');
+      if (cur[k]) row('Color de la trama', 'vcol', sw, cur[k + 2], i => set(k + 2, i), 'c');
     }
     box.scrollTop = y;
     const v = $m('vView'); v.textContent = TP.on ? 'Vista en el juego: desde detrás' : 'Vista en el juego: desde los ojos'; v.setAttribute('aria-pressed', String(TP.on));
     $m('vHint').hidden = TP.on;
   };
-  const open = () => { cur = myRopa().slice(); dirty = true; startEl.style.display = 'none'; el.style.display = 'grid'; draw(); el.querySelector('.card').scrollTop = 0; };
+  const open = () => { cur = myRopa().slice(); dirty = true; $m('vLock').hidden = true; startEl.style.display = 'none'; el.style.display = 'grid'; draw(); el.querySelector('.card').scrollTop = 0; };
   const close = () => { el.style.display = 'none'; startEl.style.display = 'grid'; if (av) { avDrop(av); av = null; } };
   for (const b of el.querySelectorAll('[data-part]')) b.onclick = () => { part = b.dataset.part; draw(); };
   $m('vestBtn').onclick = open; $m('vDone').onclick = close;
   $m('vView').onclick = () => { setView(); draw(); };
-  $m('vRand').onclick = () => { const r = n => Math.random() * n | 0; cur = RMAX.map(r); cur[0] = r(4); for (const k of [1, 4, 7]) if (cur[k + 1] === cur[k + 2]) cur[k + 2] = (cur[k + 1] + 1 + r(RCOL.length - 1)) % RCOL.length; save(); draw(); };
+  $m('vRand').onclick = () => { const r = n => Math.random() * n | 0; const ok = (l, n) => { let v; do v = r(n); while (!unlocked(l + v)); return v; }, P9 = () => ok('t', RPAT.length), C9 = () => ok('c', RCOL.length); do cur[0] = ok('g', RHAT.length); while (cur[0] === 4); for (const k of [1, 4, 7]) { cur[k] = P9(); cur[k + 1] = C9(); cur[k + 2] = C9(); } for (const k of [1, 4, 7]) if (cur[k + 1] === cur[k + 2]) cur[k + 2] = cur[k + 1] === 6 ? 7 : 6; save(); draw(); };
   $m('vReset').onclick = () => { ROPA = null; try { localStorage.removeItem(ROPA_KEY); } catch (_) {} cur = myRopa().slice(); dirty = true; draw(); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && el.style.display !== 'none') { e.stopPropagation(); close(); } }, true);
   cv.addEventListener('pointerdown', e => { hold = [e.clientX, ang]; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -5451,6 +5506,231 @@ $m('mpCopy').onclick = async () => {
   $m('mpCopy').textContent = ok ? '¡Enlace copiado!' : url;
   setTimeout(() => { $m('mpCopy').textContent = 'Copiar enlace de invitación'; }, 2500);
 };
+// ================= LOGROS, ÁLBUM, MISIONES, JEFES Y PRIMER MINUTO =================
+// Todo se guarda en este dispositivo. Las misiones y los jefes son de la caza en solitario (libre y reto diario).
+const LOG_KEY = 'alange-logros-v1';
+const LOG = (() => { let d = null; try { d = JSON.parse(localStorage.getItem(LOG_KEY)); } catch (_) {} return Object.assign({ tut: 0, saved: 0, mis: 0, kills: 0 }, d, { seen: { ...(d && d.seen) }, ok: { ...(d && d.ok) }, card: { ...(d && d.card) }, boss: { ...(d && d.boss) }, unl: { ...(d && d.unl) } }); })();
+const saveLog = () => { try { localStorage.setItem(LOG_KEY, JSON.stringify(LOG)); } catch (_) {} };
+// aviso de logro: en cola, sin tapar la partida
+const TOAST = { q: [], t: 0, el: document.getElementById('logro') };
+const toast = (big, small) => { TOAST.q.push([big, small]); if (TOAST.t <= 0) nextToast(); };
+const nextToast = () => { const n = TOAST.q.shift(), e = TOAST.el; e.classList.toggle('show', !!n); TOAST.t = n ? 4.2 : 0; if (n) { e.firstElementChild.textContent = n[0]; e.lastElementChild.textContent = n[1]; sfx('power', 0.6); } };
+
+// ----- ropa que se gana: lo básico es libre; lo que ya llevabas puesto se respeta -----
+const cardsN = () => Object.keys(LOG.card).length;
+const UNL = {
+  'g2': ['Sombrero', 'Salva a 10 vecinos', () => LOG.saved >= 10, () => `${LOG.saved}/10`], 'g3': ['Boina', 'Consigue 3 cromos del álbum', () => cardsN() >= 3, () => `${cardsN()}/3`],
+  'g5': ['Corona de laurel', 'Completa el álbum de Alange', () => cardsN() >= CARDS.length, () => `${cardsN()}/${CARDS.length}`],
+  't4': ['Vichy', 'Cumple 3 misiones', () => LOG.mis >= 3, () => `${LOG.mis}/3`], 't6': ['Rombos', 'Encadena una racha de ×6', () => (loadRec().combo || 0) >= 6, () => `×${loadRec().combo || 0}`],
+  't7': ['Zigzag', 'Llega a la oleada 5', () => (loadRec().wave || 0) >= 5, () => `oleada ${loadRec().wave || 0}`], 't8': ['Camuflaje', 'Caza 150 mantarujas en total', () => LOG.kills >= 150, () => `${LOG.kills}/150`],
+  't9': ['Greca', 'Consigue el cromo de las termas romanas', () => !!LOG.card['Termas romanas'], () => 'álbum'], 'c16': ['Color oro', 'Vence a los tres jefes', () => BOSSES.every(b => LOG.boss[b.id]), () => `${BOSSES.filter(b => LOG.boss[b.id]).length}/3`],
+};
+const unlocked = id => !UNL[id] || !!LOG.unl[id];
+const checkUnl = quiet => { const got = []; for (const id in UNL) if (!LOG.unl[id] && UNL[id][2]()) { LOG.unl[id] = 1; got.push(UNL[id][0]); if (!quiet) toast('¡Prenda nueva!', `${UNL[id][0]} · pruébatela en el Vestuario`); } if (got.length) saveLog(); if (quiet !== true) return got; };
+
+// ----- álbum: un cromo por lugar. Se descubre visitándolo y se gana con dos aciertos distintos -----
+const CARDS = [
+  ['Castillo de Alange', 'Lo levantaron los árabes en el siglo IX como Hisn al-Hanash, el «castillo de la culebra». En 1243 pasó a la Orden de Santiago y hacia 1550 quedó abandonado.'],
+  ['Termas romanas', 'Dos cámaras circulares idénticas, cubiertas con cúpulas que dejan pasar la luz por el centro. Son Patrimonio de la Humanidad, junto con el conjunto arqueológico de Mérida, desde 1993.'],
+  ['Iglesia de Nuestra Señora de los Milagros', 'Templo gótico-mudéjar de una sola nave. Las obras empezaron en 1508 y la torre, de ladrillo, es de 1556.'],
+  ['Plaza de España', 'A ella se abre la Puerta de la Epístola de la iglesia. En 1850 Alange tenía tres plazas: la de la Constitución, la de la Iglesia y la de la Fragua.'],
+  ['Ayuntamiento', 'Hacia 1850, la casa del ayuntamiento servía también de archivo, pósito de grano y escuela. En 1928 se terminaba un edificio nuevo.'],
+  ['Ermita de San Gregorio', 'Es de finales del siglo XVII. Se arruinó, se rehízo en 1786 con ayuda de tres cofradías y, tras dejar el culto, fue lagar o bodega.'],
+  ['Ermita de San Bartolomé', 'También llamada del Cristo de los Baños. En su fachada estuvo el altar romano dedicado a Juno por la salud de la joven Varinia Serena.'],
+  ['Cristo Rey', 'Mirador en los Canchos del Coso, también llamados de los Toros, coronado por la imagen del Sagrado Corazón de Jesús.'],
+  ['Presa de Alange', 'Presa de gravedad sobre el río Matachel, inaugurada en 1992: 67 metros desde los cimientos y 720 de punta a punta.'],
+  ['Embalse de Alange', 'Caben unos 850 hm³ de agua. Bajo ella quedaron varios yacimientos; algunas piezas rescatadas están en el Museo Arqueológico de Badajoz.'],
+  ['Cerro de la Culebra', 'Hubo aquí un poblado de la Edad del Bronce. En 2005 apareció un granero con trigo carbonizado de hace más de 3000 años.'],
+  ['La Puerta del Sol', 'Una de las entradas al castillo. Por ella pasa la ruta de Ibn Marwan, el rebelde que resistió aquí un asedio en el año 875.'],
+];
+const cardGot = (k, q) => {   // acierto en una pregunta de ese lugar
+  if (LOG.card[k]) return; const s = LOG.ok[k] = LOG.ok[k] || []; if (!s.includes(q)) s.push(q); LOG.seen[k] = 1;
+  if (s.length >= 2) { LOG.card[k] = 1; delete LOG.ok[k]; toast('¡Cromo conseguido!', `${k} · llevas ${cardsN()} de ${CARDS.length}`); if (cardsN() === CARDS.length) toast('¡Álbum completo!', 'Ya eres cronista de Alange'); checkUnl(); }
+  saveLog();
+};
+let seenT = 0;
+const seenStep = dt => {   // descubre los lugares al pasar cerca, a pie, en coche o volando bajo
+  if ((seenT -= dt) > 0 || !playing) return; seenT = 0.5;
+  for (const L of D.labels) { const k = quizFor(L.n); if (!k || LOG.seen[k]) continue; const d = Math.hypot(L.x - player.x, L.z - player.z), g = ground(player.x, player.z);
+    if (player.y - Math.max(g, W) > 60) continue; if (L.k === 'water' ? d < 900 && g < W + 5 : d < (L.k === 'dam' ? 170 : L.k === 'castle' || L.k === 'peak' ? 40 : 32)) { LOG.seen[k] = 1; saveLog(); if (!TUT.on) toast('Lugar descubierto', `${k} · consigue su cromo en el Álbum`); } }
+};
+const ALBUM = (() => {
+  const el = document.getElementById('album'), box = document.getElementById('albGrid'), pics = new Map(); let todo = [];
+  const draw = () => {
+    document.getElementById('albN').textContent = `${cardsN()} de ${CARDS.length} cromos`; box.textContent = ''; todo = [];
+    for (const [k, txt] of CARDS) {
+      const got = LOG.card[k], seen = LOG.seen[k], n = (LOG.ok[k] || []).length, d = document.createElement('article'); d.className = 'cromo' + (got ? ' got' : seen ? ' seen' : '');
+      const cv = pics.get(k) || Object.assign(document.createElement('canvas'), { width: 260, height: 150 }); cv.setAttribute('aria-hidden', 'true'); if (seen && !pics.has(k)) todo.push([k, cv]);
+      d.append(cv, Object.assign(document.createElement('h3'), { textContent: k }), Object.assign(document.createElement('p'), { textContent: got ? txt : seen ? `Descubierto. Aciertos: ${n} de 2.` : 'Visita este lugar para descubrirlo.' }));
+      if (seen && !got) { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Responder pregunta' }); b.onclick = () => { el.style.display = 'none'; openQuiz({ k, name: k, album: true }); }; d.append(b); }
+      box.append(d);
+    }
+  };
+  const open = () => { startEl.style.display = 'none'; el.style.display = 'grid'; draw(); }, close = () => { el.style.display = 'none'; startEl.style.display = 'grid'; };
+  document.getElementById('albBtn').onclick = open; document.getElementById('albBack').onclick = close;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && el.style.display !== 'none') { e.stopPropagation(); close(); } }, true);
+  const cam = new THREE.PerspectiveCamera(48, 260 / 150, 0.5, 6000);
+  // foto de cada lugar, sacada del propio pueblo en 3D; una por fotograma
+  const step = () => {
+    if (el.style.display === 'none' || !todo.length) return; const [k, cv] = todo.shift(), L = D.labels.find(l => quizFor(l.n) === k); if (!L) return; pics.set(k, cv);
+    const big = { castle: 75, peak: 210, dam: 330, water: 520, arch: 60, view: 45, church: 38, baths: 48 }[L.k] || 34, a = { castle: 0.6, dam: 2.4, water: 3.6 }[L.k] ?? 0.9, x = L.x + Math.sin(a) * big, z = L.z + Math.cos(a) * big, gy = Math.max(ground(L.x, L.z), W);
+    cam.position.set(x, Math.max(ground(x, z), W, gy) + big * 0.42 + 5, z); cam.lookAt(L.x, gy + 4, L.z);
+    for (const q of poiSprites) q.visible = false; for (const q of streetSprites) q.visible = false;
+    snap(scene, cam, cv, 260, 150, false);
+  };
+  return { open, close, draw, step, get on() { return el.style.display !== 'none'; } };
+})();
+// dibuja una escena en una esquina del lienzo del juego y la copia (se repinta en el mismo fotograma)
+const snap = (sc, cam, cv, w, h, keepSize) => {
+  const pr = renderer.getPixelRatio(), k = Math.min(1, innerWidth / (w / pr), innerHeight / (h / pr)), vw = Math.floor(w / pr * k), vh = Math.floor(h / pr * k), VP = renderer.getViewport(new THREE.Vector4()), fog = sc.fog, f0 = fog && [fog.near, fog.far]; if (fog) { fog.near = 5000; fog.far = 9000; }
+  renderer.setRenderTarget(null); renderer.setViewport(0, innerHeight - vh, vw, vh); renderer.setScissor(0, innerHeight - vh, vw, vh); renderer.setScissorTest(true); renderer.render(sc, cam);
+  if (!keepSize) { cv.width = w; cv.height = h; } const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, Math.floor(vw * pr), Math.floor(vh * pr), 0, 0, cv.width, cv.height);
+  renderer.setScissorTest(false); renderer.setViewport(VP); if (fog) [fog.near, fog.far] = f0;
+};
+
+// ----- cartel de misión (también lo usa el primer minuto) -----
+const misEl = document.getElementById('mis');
+const misHud = (tit, txt, bar, skip) => {
+  const on = !!tit; misEl.style.display = on ? 'block' : 'none'; document.documentElement.classList.toggle('mis-on', on); if (!on) return;
+  const [a, b, c, d] = misEl.children; if (a.textContent !== tit) a.textContent = tit; if (b.textContent !== txt) b.textContent = txt; c.style.display = bar === null || bar === undefined ? 'none' : 'block'; if (bar !== null && bar !== undefined) c.firstElementChild.style.width = Math.max(0, Math.min(1, bar)) * 100 + '%'; d.hidden = !skip;
+};
+const beacon = (x, z, col) => {
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.2, 80, 12, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); m.position.y = 40;
+  const r = new THREE.Mesh(new THREE.RingGeometry(1.3, 1.75, 30), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.position.y = 0.1; g.add(m, r); g.userData.ring = r; g.position.set(x, ground(x, z), z); SHOOT.group.add(g); return g;
+};
+const MIS = (() => {
+  let M = null, wave = 0, R = Math.random, done = 0, last = '', lx = 0, lz = 0, cool = 0; const GREEN = '#5dffa0';
+  const near = (a, b, x = player.x, z = player.z) => KITS.filter(K => ['church', 'town', 'civic', 'baths', 'view'].includes(K.kind)).filter(K => { const d = Math.hypot(K.x - x, K.z - z); return d > a && d < b; });
+  const pick = a => a[R() * a.length | 0];
+  const mk = (x, z) => ({ x, z, b: beacon(x, z, GREEN) }), un = q => { if (q.b) { SHOOT.group && SHOOT.group.remove(q.b); q.b = null; } };
+  const TYPES = {
+    rescate() {
+      const G = AMB.gente, ns = G.nodes.filter(n => { const d = Math.hypot(n.x - player.x, n.z - player.z); return d > 22 && d < 95; }), P = []; for (let k = 0; k < 60 && P.length < 3 && ns.length; k++) { const n = pick(ns); if (P.every(q => Math.hypot(q.x - n.x, q.z - n.z) > 18)) { const v = G.captive(n); if (v) P.push(Object.assign(mk(n.x, n.z), { v })); } }
+      if (P.length < 3) { P.forEach(q => { un(q); G.free(q.v); }); return null; }
+      return { tit: 'Rescata a los vecinos', time: 95, P, n: 0, step(m) { for (const q of m.P) if (q.b && Math.hypot(q.x - player.x, q.z - player.z) < 2.6 && !player.fly) { un(q); G.free(q.v, true); m.n++; LOG.saved++; saveLog(); sfx('caja'); popup(new THREE.Vector3(q.x, ground(q.x, q.z) + 2.2, q.z), pick(['¡Gracias!', '¡Me has salvado!', '¡Menos mal!']), 'dice'); checkUnl(); }
+        return m.n >= 3 ? 1 : 0; }, txt: m => `${m.n} de 3 a salvo · acércate a ellos`, bar: m => m.n / 3, end(m) { m.P.forEach(q => { un(q); G.free(q.v); }); } };
+    },
+    defensa() {
+      const K = pick(near(0, 300)); if (!K) return null; const q = mk(K.x, K.z), rg = new THREE.Mesh(new THREE.RingGeometry(13.4, 14, 60), q.b.userData.ring.material); rg.rotation.x = -Math.PI / 2; rg.position.y = 0.5; q.b.add(rg);
+      return { tit: `Defiende: ${K.name}`, time: 75 + Math.hypot(K.x - player.x, K.z - player.z) / 5, P: [q], n: 0, step(m, dt) { m.inn = Math.hypot(q.x - player.x, q.z - player.z) < 14 && !player.fly; if (m.inn) m.n += dt; return m.n >= 30 ? 1 : 0; }, txt: m => m.inn ? `¡Aguanta! ${Math.ceil(30 - m.n)} s` : 'Entra en el círculo verde y aguanta 30 s', bar: m => m.n / 30, end: () => un(q) };
+    },
+    entrega() {
+      const ns = AMB.gente.nodes.filter(n => { const d = Math.hypot(n.x - player.x, n.z - player.z); return d > 14 && d < 45; }); if (!ns.length) return null; const a = pick(ns), K = pick(near(90, 380, a.x, a.z)); if (!K) return null;
+      const it = makeKit(); it.userData.col.visible = it.userData.ring.visible = false; const set = m => { m.carry = false; it.visible = true; it.position.set(a.x, ground(a.x, a.z) + 1, a.z); un(m.P[0]); m.P[0] = mk(a.x, a.z); }; SHOOT.group.add(it);
+      const m0 = { tit: `Medicinas para ${K.name}`, time: 35 + Math.hypot(K.x - a.x, K.z - a.z) / 3.6, P: [{}], step(m, dt, jump) { it.rotation.y += dt * 1.5; const q = m.P[0]; if (m.carry && jump) { set(m); popup(new THREE.Vector3(player.x, player.y + 2, player.z), '¡Se te han caído las medicinas!', 'miss'); return 0; }
+        if (Math.hypot(q.x - player.x, q.z - player.z) < 2.8 && !player.fly) { if (m.carry) return 1; m.carry = true; it.visible = false; un(q); m.P[0] = mk(K.x, K.z); sfx('caja'); toast('¡Medicinas recogidas!', `Llévalas a ${K.name}`); } return 0; }, txt: m => m.carry ? 'Llévalas hasta la luz verde, sin usar el mapa para saltar' : 'Recoge las medicinas', bar: () => null, end(m) { un(m.P[0]); SHOOT.group && SHOOT.group.remove(it); } }; set(m0); return m0;
+    },
+    punteria() { const h0 = SHOOT.st.head; return { tit: 'Puntería fina', time: 80, P: [], step: m => (m.n = SHOOT.st.head - h0) >= 4 ? 1 : 0, txt: m => `Caza a 4 mantarujas con el último tiro a la cabeza: ${m.n || 0} de 4`, bar: m => (m.n || 0) / 4, end() {} }; },
+  };
+  const start = ty => { const m = TYPES[ty](); if (!m) return false; M = m; M.t = M.time; M.ty = last = ty; toast('Nueva misión', M.tit); return true; };
+  const stop = () => { if (M) { M.end(M); M = null; } misHud(); };
+  const step = dt => {
+    if (!SHOOT.on || SHOOT.mp || RACE.on || TUT.on) return; if (!playing) return;
+    const jump = Math.hypot(player.x - lx, player.z - lz) > 25; lx = player.x; lz = player.z;
+    if (!M) { cool -= dt; if (SHOOT.wave > 0 && SHOOT.between <= 0 && wave !== SHOOT.wave && SHOOT.waveT > 7 && cool <= 0 && SHOOT.wave % 5) { wave = SHOOT.wave; const L = Object.keys(TYPES).filter(k => k !== last); for (let i = L.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } if (!last) L.unshift('rescate'); L.some(start); } return; }
+    M.t -= dt; const ok = M.step(M, dt, jump), q = M.P.filter(p => p.b).sort((a, b) => Math.hypot(a.x - player.x, a.z - player.z) - Math.hypot(b.x - player.x, b.z - player.z))[0];
+    if (ok) { const k = pick(PKEYS); LOG.mis++; saveLog(); done++; SHOOT.xpx += 60; SHOOT.hp = Math.min(SHOOT.maxHp, SHOOT.hp + 40); for (const w of WORDER) SHOOT.ammo[w].reserve += WEAPONS[w].clip; stop(); cool = 6; toast('¡Misión cumplida!', '+60 XP · +40 vida · munición y potenciador'); takePower(k); updHud(); checkUnl(); return; }
+    if (M.t <= 0) { stop(); cool = 6; toast('Se acabó el tiempo', 'Tendrás otra misión en la próxima oleada'); return; }
+    misHud(M.tit, `${M.txt(M)}${q ? ` · a ${Math.round(Math.hypot(q.x - player.x, q.z - player.z))} m` : ''} · ${Math.floor(M.t / 60)}:${String(Math.floor(M.t % 60)).padStart(2, '0')}`, M.bar(M));
+  };
+  return { step, stop, start, TYPES, get M() { return M; }, get done() { return done; }, reset() { stop(); wave = 0; done = 0; last = ''; cool = 0; lx = player.x; lz = player.z; R = SHOOT.daily ? mulberry(SHOOT.daily.seed ^ 0x5eed) : Math.random; }, marks: () => M ? M.P.filter(p => p.b) : [] };
+})();
+
+// ----- jefes de la caza en solitario: uno cada 5 oleadas, guardando un monumento -----
+const BOSSES = [
+  { id: 'espiritu', at: 'Termas romanas', name: 'El espíritu de las termas', tip: 'Cuando golpee el suelo, salta la ola' }, { id: 'campanero', at: 'Iglesia de Nuestra Señora de los Milagros', name: 'El campanero fantasma', tip: 'Con cada toque de campana llama a sus mantarujas' },
+  { id: 'culebra', at: 'Castillo de Alange', name: 'La culebra del castillo', tip: 'Se detiene un momento antes de embestir: apártate' },
+];
+Object.assign(GTYPES, {
+  espiritu: { hp: 1500, spd: 1.0, pts: 500, s: 2.6, dmg: 26, em: 0.45, name: BOSSES[0].name, color: '#4fe0e8', boss: true, solo: true }, campanero: { hp: 1700, spd: 1.05, pts: 500, s: 2.5, dmg: 26, em: 0.3, name: BOSSES[1].name, color: '#c98a3a', boss: true, solo: true },
+  culebra: { hp: 2000, spd: 1.35, pts: 500, s: 1.7, dmg: 30, em: 0.25, name: BOSSES[2].name, color: '#4f9a3c', boss: true, solo: true },
+});
+for (const b of BOSSES) TIDX[b.id] = 3;   // en las estadísticas cuentan como una dorada (mismos puntos)
+const bossDress = G => {   // aspecto propio de cada jefe
+  const g = G.g, L = c => new THREE.MeshLambertMaterial({ color: c });
+  if (G.type === 'espiritu') { const m = new THREE.MeshBasicMaterial({ color: '#d8fdff', transparent: true, opacity: 0.75 }); G.bub = Array.from({ length: 9 }, (_, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06 + (i % 3) * 0.035, 10, 8), m); g.add(b); return b; }); const w = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.07, 8, 26), brass); w.rotation.x = Math.PI / 2; w.position.y = 1.32; w.scale.set(0.82, 0.82, 1); g.add(w); }
+  if (G.type === 'campanero') { const b = new THREE.Mesh(new THREE.LatheGeometry([[0.02, 0.62], [0.16, 0.6], [0.24, 0.45], [0.27, 0.2], [0.36, 0.05], [0.42, 0]].map(p => new THREE.Vector2(...p)), 22), brass); b.material.side = THREE.DoubleSide; b.position.set(0.78, 0.75, 0.25); g.add(b); G.bell = b; const h = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.75, 20), L('#5a3a26')); h.position.set(0, 1.85, -0.06); h.rotation.x = -0.18; g.add(h); }
+  if (G.type === 'culebra') {
+    g.children[0].visible = false; for (const c of g.children.slice(1)) c.position.y -= 0.12; const m = g.userData.mat, hd = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 14), m); hd.scale.set(1, 0.78, 1.15); hd.position.set(0, 1.02, 0); hd.castShadow = true; g.add(hd);
+    for (const c of g.children.slice(1, -1)) c.position.z += 0.14; const tg = new THREE.Mesh(BOXG(0.07, 0.03, 0.5, 0.01), L('#ff4d6d')); tg.position.set(0, 0.76, 0.85); g.add(tg); G.tongue = tg;
+    const belly = L('#e6d27a'); G.seg = Array.from({ length: 13 }, (_, i) => { const r = 0.85 * (1 - i / 17), q = new THREE.Group(), a = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), i % 3 === 1 ? belly : m); a.castShadow = true; q.add(a); SHOOT.group.add(q); q.userData.r = r; return q; }); G.trail = [];
+  }
+  G.cd = 6; G.phase = '';
+};
+const WAVES3 = [];   // olas del espíritu
+const bossSpawn = n => {
+  const B = BOSSES[(n / 5 - 1) % 3], K = KITS.find(k => k.k === B.at); if (!K) return; const cyc = Math.floor((n / 5 - 1) / 3), G = addGhost(K.x, K.z, B.id); G.hp = G.mhp = G.T.hp + cyc * 900 + (n - 5) * 40; G.post = [K.x, K.z]; G.wake = false; bossDress(G);
+  G.bk0 = beacon(K.x, K.z, '#ff5d73'); setTimeout(() => { if (SHOOT.on && !G.dying) { banner(B.name, `Te espera en: ${K.name}`); sfx('lamento', 1.6); toast('Consejo', B.tip); } }, 3000);
+};
+const bossStep = (G, dt, t, dist) => {   // devuelve cuánto corre: 0 quieto, 1 normal
+  if (!G.wake) { if (dist < 48 || SHOOT.waveT > 75 || G.hp < G.mhp) { G.wake = true; if (G.bk0) { SHOOT.group.remove(G.bk0); G.bk0 = null; } sfx('lamento', 1.6); } }
+  let k = G.wake ? dist > 60 ? 3.2 : 1 : 0; if (G.wake && dist < 60) G.cd -= dt;
+  if (G.bub) G.bub.forEach((b, i) => { const a = t * 0.9 + i * 0.7, u = (t * 0.35 + i / 9) % 1; b.position.set(Math.cos(a) * 0.75, 0.2 + u * 1.7, Math.sin(a) * 0.75); });
+  if (G.bell) G.bell.rotation.z = G.phase === 'toque' ? Math.sin(t * 14) * 0.5 : Math.sin(t * 1.6) * 0.08; if (G.tongue) G.tongue.scale.z = Math.max(0.05, Math.sin(t * 5) * Math.sin(t * 1.3));
+  if (G.type === 'espiritu') { if (G.cd <= 0 && G.phase !== 'carga') { G.phase = 'carga'; G.pt0 = 0.9; } if (G.phase === 'carga') { k = 0; G.pt0 -= dt; if (G.pt0 <= 0) { G.phase = ''; G.cd = 5; const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 60), new THREE.MeshBasicMaterial({ color: '#8ff6ff', transparent: true, opacity: 0.85 })); r.rotation.x = -Math.PI / 2; r.position.set(G.x, ground(G.x, G.z) + 0.4, G.z); SHOOT.group.add(r); WAVES3.push({ r, R: 1, x: G.x, z: G.z, hit: false }); sfx('escopeta', 0.6); SHOOT.shake = Math.max(SHOOT.shake, 0.8); } } }
+  if (G.type === 'campanero') { if (G.cd <= 0) { G.phase = 'toque'; G.pt0 = 1.4; G.cd = 13; AMB.ring(1); sfx('nota', 262); const n = SHOOT.ghosts.filter(q => !q.dying && !q.T.pet).length; if (n < 14) for (let i = 0; i < 3; i++) { const a = t + i * 2.1; addGhost(G.x + Math.cos(a) * 4, G.z + Math.sin(a) * 4, 'normal'); } } if (G.phase === 'toque') { k = 0; G.pt0 -= dt; if (G.pt0 <= 0) G.phase = ''; } }
+  if (G.type === 'culebra') {
+    if (G.cd <= 0 && !G.phase && dist < 30) { G.phase = 'mira'; G.pt0 = 0.8; sfx('gamusino', 0.5); } if (G.phase) { G.pt0 -= dt; if (G.phase === 'mira') { k = 0; if (G.pt0 <= 0) { G.phase = 'embiste'; G.pt0 = 1.1; } } else { k = 3.4; if (G.pt0 <= 0) { G.phase = ''; G.cd = 4; } } }
+  }
+  return k;
+};
+const bossAfter = (G, t) => {   // cuerpo de la culebra: cada anillo pisa por donde pasó la cabeza
+  if (!G.seg) return; const T0 = G.trail; const wx = G.x + Math.cos(G.yw || 0) * Math.sin(t * 4) * 0.35, wz = G.z - Math.sin(G.yw || 0) * Math.sin(t * 4) * 0.35; if (!T0.length || Math.hypot(T0[0][0] - wx, T0[0][1] - wz) > 0.25) { T0.unshift([wx, wz]); if (T0.length > 120) T0.pop(); }
+  let acc = 0, i = 0; G.seg.forEach((q, n) => { const want = 0.9 + n * 0.85; while (i < T0.length - 1 && acc < want) { acc += Math.hypot(T0[i + 1][0] - T0[i][0], T0[i + 1][1] - T0[i][1]); i++; } const p = T0[Math.min(i, T0.length - 1)], r = q.userData.r, back = acc < want ? (want - acc) : 0, x = p[0] - Math.sin(G.yw || 0) * back, z = p[1] - Math.cos(G.yw || 0) * back; q.position.set(x, ground(x, z) + r * 0.8 + Math.max(0, 1.1 - n * 0.4), z); q.visible = !G.dying; });
+};
+const bossDead = G => { if (G.seg) for (const q of G.seg) { burst(q.position, '#6fbf4f', 5, 3); SHOOT.group.remove(q); } if (G.bk0) SHOOT.group.remove(G.bk0); LOG.boss[G.type] = (LOG.boss[G.type] || 0) + 1; saveLog(); SHOOT.xpx += 200; SHOOT.hp = SHOOT.maxHp; for (const w of WORDER) SHOOT.ammo[w].reserve += WEAPONS[w].clip * 2; toast('¡Jefe vencido!', `${G.T.name} · +200 XP y vida completa`); sfx('superada'); checkUnl(); updHud(); };
+const bossWaves = dt => { for (let i = WAVES3.length - 1; i >= 0; i--) { const w = WAVES3[i]; if (!SHOOT.on || w.R > 17) { if (SHOOT.group) SHOOT.group.remove(w.r); WAVES3.splice(i, 1); continue; } if (!playing) continue; w.R += dt * 10; w.r.scale.set(w.R, w.R, 1 + w.R * 0.3); w.r.material.opacity = 0.85 * (1 - w.R / 17.5); const d = Math.hypot(player.x - w.x, player.z - w.z); if (!w.hit && Math.abs(d - w.R) < 0.7) { w.hit = true; if (player.onGround) { SHOOT.hp -= 18; SHOOT.st.dmg += 18; SHOOT.hurtT = 0.4; SHOOT.shake = 1; sfx('dolor'); breakCombo(); updHud(); } else popup(new THREE.Vector3(player.x, player.y + 2, player.z), '¡Ola esquivada!', 'hd'); } } };
+
+// ----- primer minuto: tres pasos y una mantaruja mansa, solo la primera vez -----
+const TUT = (() => {
+  const T = { on: false }; let s = 0, y0 = 0, x0 = 0, z0 = 0, turn = 0, G = null, base = null, t = 0;
+  const want = () => !LOG.tut && !(loadRec().games > 0) && !SHOOT.mp && !SHOOT.daily;
+  T.start = () => { if (!want()) return false; T.on = true; s = 0; t = 0; turn = 0; y0 = player.yaw; x0 = player.x; z0 = player.z; G = null; base = { st: JSON.stringify(SHOOT.st), ammo: JSON.stringify(SHOOT.ammo) }; SHOOT.hp = SHOOT.maxHp; return true; };
+  T.end = skip => {
+    if (!T.on) return; T.on = false; LOG.tut = 1; saveLog(); misHud(); if (G && !G.dying) G.dying = 0.9; if (!SHOOT.on) return;
+    Object.assign(SHOOT, { score: 0, kills: 0, shots: 0, hits: 0, combo: 0, comboT: 0, bestCombo: 0, t0: performance.now(), st: JSON.parse(base.st), ammo: JSON.parse(base.ammo) }); updCombo(); updHud();
+    if (!skip) { SHOOT.xpx += 50; toast('¡Tu primera mantaruja!', '+50 XP y munición infinita unos segundos'); takePower('infinita'); } SHOOT.between = skip ? 0.6 : 3; SHOOT.wave = 0;
+  };
+  T.step = dt => {
+    if (!T.on) return; if (!SHOOT.on) { T.on = false; misHud(); return; } if (!playing) return; t += dt; SHOOT.hp = SHOOT.maxHp;
+    turn += Math.abs(player.yaw - y0); y0 = player.yaw;
+    if (s === 0) { misHud('Primer paso · 1 de 3', isTouch ? 'Arrastra el dedo por la derecha para mirar alrededor' : 'Mueve el ratón para mirar alrededor', turn / 1.2, true); if (turn > 1.2) { s = 1; x0 = player.x; z0 = player.z; sfx('caja'); } }
+    else if (s === 1) { const d = Math.hypot(player.x - x0, player.z - z0); misHud('Segundo paso · 2 de 3', isTouch ? 'Arrastra el dedo por la izquierda para andar' : 'Anda con las teclas W, A, S y D', d / 5, true); if (d > 5) { s = 2; sfx('caja'); } }
+    else {
+      if (!G) { let b = null; for (let r = 15; r > 5 && !b; r -= 1.5) for (const a of [0, 0.25, -0.25, 0.5, -0.5, 0.9, -0.9]) { const x = player.x - Math.sin(player.yaw + a) * r, z = player.z - Math.cos(player.yaw + a) * r; if (!blocked(x, z, ground(x, z))) { b = [x, z]; break; } } b = b || [player.x + 6, player.z]; G = addGhost(b[0], b[1], 'normal'); G.T = Object.assign({}, G.T, { spd: 0.3, dmg: 0 }); G.hp = G.mhp = 60; sfx('lamento'); }
+      misHud('Tercer paso · 3 de 3', isTouch ? 'Pon la cruz sobre la mantaruja y pulsa «Disparar»' : 'Pon la cruz sobre la mantaruja y haz clic', null, true); if (G.dying) T.end(false);
+    }
+  };
+  document.getElementById('misSkip').onclick = e => { e.stopPropagation(); T.end(true); };
+  addEventListener('keydown', e => { if (T.on && playing && e.code === 'Backspace') { e.preventDefault(); T.end(true); } });
+  return T;
+})();
+
+// ----- imagen para compartir -----
+const SHARE = (() => {
+  const cv = document.getElementById('shareCv'), btn = document.getElementById('shareBtn'), URL0 = 'juandiegocarmona.github.io/apocalipsis-alange'; let cover = null, job = null;
+  const loadCover = () => new Promise(r => { if (cover) return r(cover); try { const s = coverSvg.cloneNode(true); s.setAttribute('viewBox', '0 -80 560 350'); s.setAttribute('preserveAspectRatio', 'xMidYMax slice'); s.setAttribute('width', 1080); s.setAttribute('height', 1350); s.removeAttribute('style'); const im = new Image(); im.onload = () => r(cover = im); im.onerror = () => r(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s)); } catch (_) { r(null); } });
+  const person = document.createElement('canvas');
+  const shoot3d = d => { const sc = new THREE.Scene(); sc.background = new THREE.Color('#bfe4ff'); sc.add(new THREE.HemisphereLight('#ffffff', '#c9b28c', 2.2)); const l = new THREE.DirectionalLight('#fff2d8', 2.4); l.position.set(-2, 3, 4); sc.add(l); const a = avBody(myRopa()); a.userData.gun.visible = true; avGun(a, d.w); avMove(a, 0, false, false); a.rotation.y = -0.45; sc.add(a); const f = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.8, 0.08, 40), new THREE.MeshLambertMaterial({ color: '#f2b33d' })); f.position.y = -0.04; sc.add(f); const c = new THREE.PerspectiveCamera(28, 480 / 600, 0.1, 20); c.position.set(0, 1.15, 4.7); c.lookAt(0, 0.93, 0); snap(sc, c, person, 480, 600, false); avDrop(a); };
+  const paint = async d => {
+    const im = await loadCover(); try { await document.fonts.load('700 60px Fredoka'); } catch (_) {} cv.width = 1080; cv.height = 1350; const g = cv.getContext('2d'), F = (s, w = 700) => `${w} ${s}px Fredoka, Archivo, system-ui, sans-serif`;
+    const sky = g.createLinearGradient(0, 0, 0, 1350); sky.addColorStop(0, '#3e95ea'); sky.addColorStop(1, '#bfe4ff'); g.fillStyle = sky; g.fillRect(0, 0, 1080, 1350); if (im) g.drawImage(im, 0, 0, 1080, 1350);
+    const t = (s, x, y, sz, col, al = 'center', st = 12, mw) => { g.font = F(sz); g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (st) { g.strokeStyle = '#2a2140'; g.lineWidth = st; g.strokeText(s, x, y, mw); } g.fillStyle = col; g.fillText(s, x, y, mw); };
+    t('Apocalipsis Alange', 540, 95, 92, '#fff', 'center', 20, 1000); const box = (x, y, w, h, r, c) => { g.fillStyle = '#2a2140'; g.beginPath(); g.roundRect(x, y + 10, w, h, r); g.fill(); g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.strokeStyle = '#2a2140'; g.lineWidth = 8; g.stroke(); };
+    box(300, 158, 480, 74, 37, '#ffd23f'); t("Mantaruja's Hunter", 540, 196, 42, '#2a2140', 'center', 0);
+    box(60, 280, 440, 550, 40, '#bfe4ff'); g.save(); g.beginPath(); g.roundRect(64, 284, 432, 542, 36); g.clip(); g.drawImage(person, 64, 284, 432, 542); g.restore();
+    box(540, 280, 480, 200, 40, '#fff'); t(d.daily ? 'Reto diario' : 'Puntuación', 780, 325, 38, '#5c554b', 'center', 0); t(fmt(d.score), 780, 410, 100, '#ff6f3c', 'center', 14, 440);
+    const st = [['Oleada', d.wave], ['Cazadas', d.kills], ['Racha', '×' + d.combo], [d.saved === 1 ? 'Vecino salvado' : 'Vecinos salvados', d.saved]]; st.forEach(([a, b], i) => { const x = 540 + (i % 2) * 250, y = 515 + (i >> 1) * 165; box(x, y, 230, 145, 30, ['#7ae582', '#ff8fc8', '#ffd23f', '#9fd8f5'][i]); t(String(b), x + 115, y + 58, 64, '#fff', 'center', 12, 200); t(a, x + 115, y + 116, 27, '#2a2140', 'center', 0, 210); });
+    box(140, 875, 800, 120, 60, '#ff6f3c'); t('¿Me superas?', 540, 938, 74, '#fff', 'center', 14); box(110, 1255, 860, 66, 33, '#fff'); t(URL0, 540, 1289, 35, '#2a2140', 'center', 0, 820);
+    btn.disabled = false; cv.hidden = false;
+  };
+  btn.onclick = () => { btn.disabled = true; cv.toBlob(async b => { btn.disabled = false; if (!b) return; const f = new File([b], 'apocalipsis-alange.png', { type: 'image/png' }), txt = `He llegado a la oleada ${cv.dataset.w} en Apocalipsis Alange con ${cv.dataset.s} puntos. ¿Me superas? https://${URL0}/`; try { if (isTouch && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); btn.textContent = 'Imagen descargada'; setTimeout(() => { btn.textContent = LBL; }, 2500); }, 'image/png'); };
+  const LBL = isTouch && navigator.canShare ? 'Compartir mi partida' : 'Descargar imagen para compartir'; btn.textContent = LBL;
+  return { prep() { cv.hidden = true; btn.disabled = true; job = { score: SHOOT.score, wave: Math.max(1, SHOOT.wave), kills: SHOOT.kills, combo: SHOOT.bestCombo, saved: LOG.saved - (SHOOT.saved0 || 0), daily: !!SHOOT.daily, w: SHOOT.w }; cv.dataset.w = job.wave; cv.dataset.s = fmt(job.score); }, step() { if (!job) return; const d = job; job = null; shoot3d(d); paint(d); } };
+})();
+const enganchaStep = dt => { if (TOAST.t > 0 && (TOAST.t -= dt) <= 0) nextToast(); seenStep(dt); TUT.step(dt); MIS.step(dt); bossWaves(dt); };
+checkUnl(true);
+window.alangeExtra = { LOG, MIS, TUT, ALBUM, SHARE, BOSSES, bossSpawn };
 // ---------- Hablar en la sala: chat escrito y voz ----------
 // Los textos van por el canal de la sala. La voz va directa entre navegadores (WebRTC): por el canal solo pasan las
 // presentaciones. Nada se graba ni se guarda. Cada uno decide si entra en la voz, y puede silenciar a cualquiera.
@@ -5850,6 +6130,7 @@ const loop = () => {
   const alt = player.y - ground(player.x, player.z);
   scene.fog.near = player.fly ? 600 + alt * 2 : 250; scene.fog.far = player.fly ? (LOW ? 3200 : 4500) + alt * 6 : (LOW ? 1800 : 2600);
   if (NIGHT > 0) { scene.fog.near *= 1 - NIGHT * 0.6; scene.fog.far *= 1 - NIGHT * 0.62; }   // de noche la oscuridad se cierra
+  enganchaStep(dt);
   AMB.step(dt);   // sonido, animales, vecinos, tormenta y niebla
   // etiquetas
   const k = Math.tan(camera.fov * Math.PI / 360);
@@ -5875,6 +6156,7 @@ const loop = () => {
   crossEl.style.display = driving ? 'none' : '';
   SKYU.time.value = clock.elapsedTime;
   if (!gunPicsOk && !VEST.on) gunPics();
+  ALBUM.step(); SHARE.step();
   if (VEST.on) VEST.step(); else if (composer) composer.render(dt); else renderer.render(scene, camera);
 };
 orto.onload = () => { if (TOY || LOW && orto.width > 2048) { const c = document.createElement('canvas'), W0 = LOW ? Math.min(2048, orto.width) : orto.width; c.width = W0; c.height = Math.round(W0 * orto.height / orto.width); const g = c.getContext('2d'); if (TOY) g.filter = 'blur(' + (W0 / 2600).toFixed(2) + 'px) saturate(1.6) contrast(1.08) brightness(.93)'; g.drawImage(orto, 0, 0, c.width, c.height); ortoTex.image = c; } ortoTex.needsUpdate = true; const b = document.getElementById('play'); b.disabled = false; b.textContent = 'Empezar a explorar'; document.getElementById('hunt').disabled = false; };
