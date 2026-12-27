@@ -381,6 +381,10 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
 .cromo.seen{border-color:#7f94b8}.cromo.got{border-color:#2a2140;background:#fff6d6;box-shadow:0 4px 0 #2a2140}.cromo.got canvas{filter:none}.cromo h3{margin:0;font-size:16px;line-height:1.15}.cromo p{margin:0;font-size:13.5px;line-height:1.38;color:#4d463c}.cromo button{margin-top:auto;font-size:14px;background:#1d6fc4;color:#fff;min-height:40px}
 .card.album #albBack{margin-top:14px;position:sticky;bottom:0}
 @media(max-width:560px){#albGrid{grid-template-columns:1fr}.cromo{display:grid;grid-template-columns:112px 1fr;align-items:start}.cromo canvas{grid-row:span 3}}
+#start .hrow.rkrow{display:flex}#start .rkrow .go{flex:1 1 0;min-width:0}#start .go.rankb{background:#6b4bd6;color:#fff}html:not(.is-online) #start .rkrow .go{font-size:21px}
+@media(max-height:520px){#start .rkrow .go,#start .hbtns .hrow .go{flex:0 0 auto;font-size:16px!important;padding:9px 14px}}
+.card.rk{max-width:620px}#rkTabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}#rkTabs button{flex:1 1 auto;min-height:44px;padding:8px 12px;font-size:15px;font-weight:700;border:3px solid #2a2140;border-radius:14px;background:#fff;color:#2a2140}#rkTabs button[aria-pressed=true]{background:#2a2140;color:#fff}
+#rkMine{margin:0 0 10px;font-size:15.5px}#rkMine:empty{display:none}#rkMsg{margin:14px 0;font-weight:600}#rkMsg[hidden],#rkRetry[hidden]{display:none}#rkBox table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums;font-size:15.5px;color:#2a2140}#rkBox th,#rkBox td{text-align:left;padding:8px;border-bottom:1px solid #ded6c6}#rkBox th{font-size:13px;color:#5b5348}#rkBox .n{text-align:right}#rkBox .nick{overflow-wrap:anywhere}#rkBox .me td{background:#ffe894;font-weight:700}.rknote{font-size:13px;color:#5b5348;margin:10px 0}.card.rk #rkBack{margin-top:10px;position:sticky;bottom:0}
 #vOpts .lock{position:relative;opacity:.62}#vOpts .lock::after{content:"🔒";position:absolute;right:2px;top:-4px;font-size:13px}#vLock{margin:8px 0 0;padding:7px 11px;border-radius:10px;background:#fff0b3;font-size:13.5px;font-weight:600}
 #shareCv{display:block;width:min(230px,60%);margin:0 auto 8px;border-radius:14px;border:3px solid var(--ink)}#shareCv[hidden]{display:none}.go.share{background:#d6338a;color:#fff;margin-bottom:8px}
 </style>
@@ -418,7 +422,7 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
       <button class="go" id="play" disabled>Cargando…</button>
       <button class="go hunt" id="hunt" disabled>Empezar la caza</button>
       <div class="hrow"><button class="go albb" id="albBtn">Álbum</button><button class="go vestb" id="vestBtn">Vestuario</button></div>
-      <button class="go help" id="helpBtn">Instrucciones</button>
+      <div class="hrow rkrow"><button class="go rankb online-only" id="rankBtn">Ranking</button><button class="go help" id="helpBtn">Instrucciones</button></div>
       <button class="go mp mp-only" id="mpBtn">Jugar con amigos</button>
       <p class="mpnote" id="mpNote" hidden></p>
       <button class="ghost" id="quitHunt">Salir de la caza y explorar</button>
@@ -556,6 +560,20 @@ button:focus-visible{outline:3px solid #2a7bd6;outline-offset:2px}
     <p class="autorh">Autor: <b>Juan Diego Carmona</b></p>
     <p class="src">Edificios y plantas: <b>Catastro</b> (INSPIRE, ago. 2026, ref. 06004). Relieve: <b>MDT05 del IGN</b> (paso 5 m). Imagen del suelo: <b>PNOA</b> (IGN). Castillo, muros, árboles y calles: <b>© OpenStreetMap</b>. Fotos de fachada: <b>Catastro</b> (© Dirección General del Catastro). Árboles adicionales detectados en la ortofoto. Alturas aproximadas a 3 m por planta; tejados simplificados.</p>
     <button class="go" id="helpBack">Volver</button>
+  </div></div>
+</div>
+
+<div class="panel" id="ranking" style="display:none">
+  <div class="card album rk"><div class="body">
+    <h2>Ranking</h2>
+    <div id="rkTabs"><button type="button" data-t="general" aria-pressed="true">Caza libre</button><button type="button" data-t="semana" aria-pressed="false">Últimos 7 días</button><button type="button" data-t="reto" aria-pressed="false">Reto de hoy</button></div>
+    <p id="rkMine"></p>
+    <p id="rkMsg" role="status"></p>
+    <button type="button" class="ghost" id="rkRetry" hidden>Reintentar</button>
+    <div id="rkBox"></div>
+    <p class="rknote">Cada jugador aparece una vez, con su mejor partida en solitario.</p>
+    <a class="ghost btnlink" href="stats.html" target="_blank" rel="noopener">Ver todas las estadísticas</a>
+    <button type="button" class="go" id="rkBack">Volver</button>
   </div></div>
 </div>
 
@@ -5731,6 +5749,40 @@ const SHARE = (() => {
 const enganchaStep = dt => { if (TOAST.t > 0 && (TOAST.t -= dt) <= 0) nextToast(); seenStep(dt); TUT.step(dt); MIS.step(dt); bossWaves(dt); };
 checkUnl(true);
 window.alangeExtra = { LOG, MIS, TUT, ALBUM, SHARE, BOSSES, bossSpawn };
+// ---------- Ranking dentro del juego (misma función pública que usa stats.html) ----------
+const RANKING = (() => {
+  const $r = id => document.getElementById(id), el = $r('ranking'), box = $r('rkBox'), msg = $r('rkMsg'), mine = $r('rkMine');
+  const mk = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  let S = null, tab = 'general', busy = 0;
+  const say = (t, retry) => { msg.textContent = t; msg.hidden = !t; $r('rkRetry').hidden = !retry; };
+  const draw = () => {
+    for (const b of $r('rkTabs').children) b.setAttribute('aria-pressed', b.dataset.t === tab);
+    box.textContent = mine.textContent = ''; if (!S) return;
+    const R = S[tab] || {}, top = Array.isArray(R.top) ? R.top : [];
+    if (R.rank) mine.append('Vas en el puesto ', mk('b', `#${fmt(R.rank)}`), ` de ${fmt(R.players)}, con ${fmt(R.best)} puntos.`);
+    else if (top.length) mine.textContent = tab === 'reto' ? 'Tú aún no has jugado el reto de hoy.' : 'Tú aún no apareces: juega una caza en solitario para entrar.';
+    if (!top.length) return say(tab === 'reto' ? 'Nadie ha jugado todavía el reto de hoy. ¡Sé el primero!' : 'Todavía no hay partidas aquí. ¡Sé el primero!');
+    say('');
+    const t = mk('table'), h = t.createTHead().insertRow(), b = t.createTBody();
+    for (const [x, c] of [['Puesto', 'n'], ['Apodo', ''], ['Puntos', 'n'], ['Oleada', 'n']]) { const th = mk('th', x, c); th.scope = 'col'; h.append(th); }
+    top.forEach((q, i) => {
+      const r = b.insertRow(), pos = q.rank || i + 1; if (q.me) r.className = 'me';
+      r.append(mk('td', ['🥇', '🥈', '🥉'][pos - 1] || pos, 'n'), mk('td', q.nick + (q.me ? ' (tú)' : ''), 'nick'), mk('td', fmt(q.score), 'n'), mk('td', q.wave, 'n'));
+    });
+    box.append(t);
+  };
+  const load = async () => {
+    const id = ++busy; S = null; draw(); say('Cargando el ranking…');
+    try { const d = await rpc('get_stats', { p_player: playerId }); if (id !== busy) return; if (!d || !d.general) throw new Error('vacío'); S = d; draw(); }
+    catch (_) { if (id === busy) say('No se ha podido cargar el ranking. Comprueba la conexión.', true); }
+  };
+  const open = () => { if (!ONLINE) return; startEl.style.display = 'none'; el.style.display = 'grid'; load(); $r('rkBack').focus({ preventScroll: true }); };
+  const close = () => { busy++; el.style.display = 'none'; startEl.style.display = 'grid'; $r('rankBtn').focus({ preventScroll: true }); };
+  $r('rankBtn').onclick = open; $r('rkBack').onclick = close; $r('rkRetry').onclick = load;
+  $r('rkTabs').onclick = e => { const t = e.target.dataset.t; if (t) { tab = t; if (S) draw(); else for (const b of $r('rkTabs').children) b.setAttribute('aria-pressed', b.dataset.t === tab); } };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && el.style.display !== 'none') { e.stopPropagation(); close(); } }, true);
+  return { open, close };
+})();
 // ---------- Hablar en la sala: chat escrito y voz ----------
 // Los textos van por el canal de la sala. La voz va directa entre navegadores (WebRTC): por el canal solo pasan las
 // presentaciones. Nada se graba ni se guarda. Cada uno decide si entra en la voz, y puede silenciar a cualquiera.
